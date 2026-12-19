@@ -104,9 +104,19 @@
     <!-- ABA 1: TREINOS -->
     <section id="tab-treinos" class="tab-panel active space-y-4">
       <div>
-        <div class="flex items-center justify-between mb-2">
+        <div class="flex items-center justify-between gap-2 mb-2">
           <h2 class="text-xs font-bold uppercase tracking-wider text-jw-muted">Plano da Semana</h2>
-          <span id="week-progress-label" class="text-xs font-semibold text-jw-neon">0/3 concluídos</span>
+          <div class="flex items-center gap-2">
+            <select id="weekly-goal-select" onchange="setWeeklyGoal(this.value)"
+              class="bg-jw-card border border-jw-border rounded-lg px-2 py-0.5 text-[11px] font-bold text-white focus:outline-none focus:border-jw-neon">
+              <option value="3">Meta: 3 dias</option>
+              <option value="4">Meta: 4 dias</option>
+              <option value="5" selected>Meta: 5 dias</option>
+              <option value="6">Meta: 6 dias</option>
+              <option value="7">Meta: 7 dias</option>
+            </select>
+            <span id="week-progress-label" class="text-xs font-semibold text-jw-neon">0/5 concluídos</span>
+          </div>
         </div>
         <div id="workout-selector" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
       </div>
@@ -418,7 +428,7 @@
             <i data-lucide="clipboard-edit" class="w-4 h-4 text-jw-neon"></i>
             Painel do Treinador
           </h2>
-          <p class="text-[11px] text-jw-muted">Crie ou edite os treinos salvos neste aparelho</p>
+          <p class="text-[11px] text-jw-muted">Crie, duplique ou edite os treinos da semana</p>
         </div>
         <button onclick="coachLogout()"
           class="px-3 py-1.5 rounded-xl bg-jw-bg border border-jw-border text-xs font-bold text-jw-muted hover:text-red-400 transition">
@@ -445,7 +455,7 @@
         <div class="grid grid-cols-3 gap-2">
           <div>
             <label class="text-[10px] font-bold text-jw-muted uppercase block mb-1">Dia</label>
-            <input id="cf-day" type="text" placeholder="QUA" maxlength="4"
+            <input id="cf-day" type="text" placeholder="QUI" maxlength="4"
               class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2 text-xs font-bold text-white uppercase focus:outline-none focus:border-jw-neon" />
           </div>
           <div class="col-span-2">
@@ -453,6 +463,16 @@
             <input id="cf-title" type="text" placeholder="Ex: Treino Quinta-feira!"
               class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-jw-neon" />
           </div>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="setCoachDay('SEG')" class="px-2 py-1 rounded-md bg-jw-bg border border-jw-border text-[10px] font-bold hover:border-jw-neon">SEG</button>
+          <button type="button" onclick="setCoachDay('TER')" class="px-2 py-1 rounded-md bg-jw-bg border border-jw-border text-[10px] font-bold hover:border-jw-neon">TER</button>
+          <button type="button" onclick="setCoachDay('QUA')" class="px-2 py-1 rounded-md bg-jw-bg border border-jw-border text-[10px] font-bold hover:border-jw-neon">QUA</button>
+          <button type="button" onclick="setCoachDay('QUI')" class="px-2 py-1 rounded-md bg-jw-bg border border-jw-border text-[10px] font-bold hover:border-jw-neon">QUI</button>
+          <button type="button" onclick="setCoachDay('SEX')" class="px-2 py-1 rounded-md bg-jw-bg border border-jw-border text-[10px] font-bold hover:border-jw-neon">SEX</button>
+          <button type="button" onclick="setCoachDay('SÁB')" class="px-2 py-1 rounded-md bg-jw-bg border border-jw-border text-[10px] font-bold hover:border-jw-neon">SÁB</button>
+          <button type="button" onclick="setCoachDay('DOM')" class="px-2 py-1 rounded-md bg-jw-bg border border-jw-border text-[10px] font-bold hover:border-jw-neon">DOM</button>
         </div>
 
         <div class="grid grid-cols-3 gap-2">
@@ -550,6 +570,67 @@
 
     const DEFAULT_WORKOUTS = [
       {
+        id: 'segunda',
+        dayShort: 'SEG',
+        title: 'Rodagem + Educativos',
+        subtitle: 'Base Aeróbica & Técnica',
+        estimatedTime: '~45 min',
+        estimatedDist: '6.0 km',
+        tag: 'BASE',
+        tagColor: 'bg-jw-cyan/20 text-jw-cyan',
+        blocks: [
+          {
+            id: 's-b1', type: 'simple', phase: 'Bloco 1 • Mobilidade',
+            title: '10 min Mobilidade + Educativos', pace: 'Sem pressão', zone: 'Técnica',
+            zoneClass: 'bg-purple-500/15 text-purple-300 border-purple-500/30', icon: 'sparkles',
+            notes: 'Skipping baixo/alto, anfersen e deslocamento lateral (2 séries de 20m cada).'
+          },
+          {
+            id: 's-b2', type: 'simple', phase: 'Bloco 2 • Treino Principal',
+            title: '30 min Rodagem Confortável', pace: '05:45 a 06:05 /km', zone: 'Z2 • Aeróbica',
+            zoneClass: 'bg-blue-500/15 text-blue-400 border-blue-500/30', icon: 'route',
+            notes: 'Ritmo constante, postura ereta e cadência leve.'
+          },
+          {
+            id: 's-b3', type: 'intervals', phase: 'Bloco 3 • Acelerações',
+            title: '4 x 100m Progressivos', pace: 'Livre forte (85%)', rest: '45 seg caminhando',
+            reps: 4, repLabel: 'Reta', zone: 'Z4 • Técnica',
+            zoneClass: 'bg-amber-500/15 text-amber-400 border-amber-500/30', icon: 'trending-up',
+            timerPreset: { sets: 4, work: 20, rest: 45, subtitle: '100m progressivo' }
+          }
+        ]
+      },
+      {
+        id: 'terca',
+        dayShort: 'TER',
+        title: 'Força + Estabilidade',
+        subtitle: 'Core & Cadência',
+        estimatedTime: '~40 min',
+        estimatedDist: '4.0 km',
+        tag: 'FORÇA',
+        tagColor: 'bg-purple-500/20 text-purple-300',
+        blocks: [
+          {
+            id: 't-b1', type: 'simple', phase: 'Bloco 1 • Ativação',
+            title: '10 min Mobilidade + Glúteo Médio', pace: 'Sem pressão', zone: 'Z1',
+            zoneClass: 'bg-blue-500/15 text-blue-400 border-blue-500/30', icon: 'sparkles',
+            notes: 'Tornozelo, quadril e prancha anti-rotação.'
+          },
+          {
+            id: 't-b2', type: 'simple', phase: 'Bloco 2 • Principal',
+            title: '25 min Ritmo Controlado', pace: '05:30 a 05:50 /km', zone: 'Z2 / Z3',
+            zoneClass: 'bg-amber-500/15 text-amber-400 border-amber-500/30', icon: 'flame',
+            notes: 'Mantenha postura firme e cadência constante.'
+          },
+          {
+            id: 't-b3', type: 'simple', phase: 'Bloco 3 • Fechamento',
+            title: '5 min Soltura + Alongamento', pace: 'Livre', zone: 'Z1',
+            zoneClass: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30', icon: 'wind',
+            notes: 'Priorize panturrilhas e flexores de quadril.'
+          }
+        ]
+      },
+      {
         id: 'quarta',
         dayShort: 'QUA',
         title: 'Treino Quarta-feira!',
@@ -581,33 +662,32 @@
         ]
       },
       {
-        id: 'segunda',
-        dayShort: 'SEG',
-        title: 'Rodagem + Educativos',
-        subtitle: 'Base Aeróbica & Técnica',
-        estimatedTime: '~45 min',
-        estimatedDist: '6.0 km',
-        tag: 'BASE',
-        tagColor: 'bg-jw-cyan/20 text-jw-cyan',
+        id: 'quinta',
+        dayShort: 'QUI',
+        title: 'Rodagem Leve',
+        subtitle: 'Recuperação Ativa',
+        estimatedTime: '~40 min',
+        estimatedDist: '5.5 km',
+        tag: 'LEVE',
+        tagColor: 'bg-emerald-500/20 text-emerald-300',
         blocks: [
           {
-            id: 's-b1', type: 'simple', phase: 'Bloco 1 • Mobilidade',
-            title: '10 min Mobilidade + Educativos', pace: 'Sem pressão', zone: 'Técnica',
-            zoneClass: 'bg-purple-500/15 text-purple-300 border-purple-500/30', icon: 'sparkles',
-            notes: 'Skipping baixo/alto, anfersen e deslocamento lateral (2 séries de 20m cada).'
+            id: 'qn-b1', type: 'simple', phase: 'Bloco 1 • Aquecimento',
+            title: '5 min Caminhada + Trote', pace: '06:15+ /km', zone: 'Z1',
+            zoneClass: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30', icon: 'footprints',
+            notes: 'Entrar no ritmo sem pressa.'
           },
           {
-            id: 's-b2', type: 'simple', phase: 'Bloco 2 • Treino Principal',
-            title: '30 min Rodagem Confortável', pace: '05:45 a 06:05 /km', zone: 'Z2 • Aeróbica',
+            id: 'qn-b2', type: 'simple', phase: 'Bloco 2 • Principal',
+            title: '30 min Corrida Contínua Leve', pace: '05:55 a 06:20 /km', zone: 'Z2',
             zoneClass: 'bg-blue-500/15 text-blue-400 border-blue-500/30', icon: 'route',
-            notes: 'Ritmo constante, postura ereta e cadência leve.'
+            notes: 'Conversa fluida durante todo o percurso.'
           },
           {
-            id: 's-b3', type: 'intervals', phase: 'Bloco 3 • Acelerações',
-            title: '4 x 100m Progressivos', pace: 'Livre forte (85%)', rest: '45 seg caminhando',
-            reps: 4, repLabel: 'Reta', zone: 'Z4 • Técnica',
-            zoneClass: 'bg-amber-500/15 text-amber-400 border-amber-500/30', icon: 'trending-up',
-            timerPreset: { sets: 4, work: 20, rest: 45, subtitle: '100m progressivo' }
+            id: 'qn-b3', type: 'simple', phase: 'Bloco 3 • Desaquecimento',
+            title: '5 min Soltura', pace: 'Z1', zone: 'Z1',
+            zoneClass: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30', icon: 'wind',
+            notes: 'Hidratação e mobilidade leve.'
           }
         ]
       },
@@ -643,14 +723,16 @@
       }
     ];
 
-    const STORAGE_KEY_WORKOUTS = 'jw_runners_workouts_v1';
+    const STORAGE_KEY_WORKOUTS = 'jw_runners_workouts_v2';
     const STORAGE_KEY_PROGRESS = 'jw_runners_progress_v1';
     const STORAGE_KEY_HISTORY = 'jw_runners_history_v1';
     const STORAGE_KEY_COACH_PWD = 'jw_runners_coach_pwd_v1';
+    const STORAGE_KEY_GOAL = 'jw_runners_weekly_goal_v1';
 
     let WORKOUTS = JSON.parse(localStorage.getItem(STORAGE_KEY_WORKOUTS) || 'null') || DEFAULT_WORKOUTS;
     let progressState = JSON.parse(localStorage.getItem(STORAGE_KEY_PROGRESS) || '{}');
     let historyList = JSON.parse(localStorage.getItem(STORAGE_KEY_HISTORY) || '[]');
+    let weeklyGoal = Math.min(7, Math.max(1, parseInt(localStorage.getItem(STORAGE_KEY_GOAL) || '5', 10) || 5));
     let currentWorkoutId = WORKOUTS[0]?.id || '';
     let selectedPSE = null;
     let coachUnlocked = false;
@@ -659,6 +741,13 @@
     function saveProgress() { localStorage.setItem(STORAGE_KEY_PROGRESS, JSON.stringify(progressState)); }
     function saveHistory() { localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(historyList)); }
     function getCoachPwd() { return localStorage.getItem(STORAGE_KEY_COACH_PWD) || 'jw2026'; }
+
+    function setWeeklyGoal(val) {
+      weeklyGoal = Math.min(7, Math.max(1, parseInt(val, 10) || 5));
+      localStorage.setItem(STORAGE_KEY_GOAL, String(weeklyGoal));
+      renderWorkoutSelector();
+      refreshIcons();
+    }
 
     function showToast(message, type = 'success') {
       const container = document.getElementById('toast-container');
@@ -720,7 +809,9 @@
     function renderWorkoutSelector() {
       const container = document.getElementById('workout-selector');
       const doneIds = new Set(historyList.map(h => h.workoutId));
-      document.getElementById('week-progress-label').textContent = `${getWorkoutDoneCount()}/${WORKOUTS.length} concluídos`;
+      const goalSelect = document.getElementById('weekly-goal-select');
+      if (goalSelect) goalSelect.value = String(weeklyGoal);
+      document.getElementById('week-progress-label').textContent = `${getWorkoutDoneCount()}/${weeklyGoal} concluídos`;
 
       container.innerHTML = WORKOUTS.map(w => {
         const active = w.id === currentWorkoutId;
@@ -1037,7 +1128,7 @@
     function renderHistory() {
       const container = document.getElementById('history-list');
       if (!historyList.length) {
-        container.innerHTML = `<div class="bg-jw-card border border-jw-border border-dashed rounded-2xl p-8 text-center"><i data-lucide="calendar-x" class="w-8 h-8 text-av-muted mx-auto mb-2"></i><p class="text-sm font-bold text-white">Nenhum treino finalizado ainda</p><p class="text-xs text-jw-muted mt-1">Conclua um treino na aba Treinos para aparecer aqui.</p></div>`;
+        container.innerHTML = `<div class="bg-jw-card border border-jw-border border-dashed rounded-2xl p-8 text-center"><i data-lucide="calendar-x" class="w-8 h-8 text-jw-muted mx-auto mb-2"></i><p class="text-sm font-bold text-white">Nenhum treino finalizado ainda</p><p class="text-xs text-jw-muted mt-1">Conclua um treino na aba Treinos para aparecer aqui.</p></div>`;
         refreshIcons(); return;
       }
       container.innerHTML = historyList.map(item => `<div class="bg-jw-card border border-jw-border rounded-2xl p-4 space-y-2.5"><div class="flex items-start justify-between gap-2"><div><h3 class="text-sm font-extrabold text-white">${item.workoutTitle}</h3><p class="text-[11px] text-jw-muted">${item.date} às ${item.time}</p></div><span class="text-xs font-black px-2.5 py-1 rounded-full border ${getPseColor(item.pse)} shrink-0">PSE ${item.pse}/10</span></div><div class="flex items-center gap-3 text-xs text-jw-muted"><span><strong class="text-white">Dist:</strong> ${item.distance}</span><span><strong class="text-white">Tempo:</strong> ${item.duration}</span></div><p class="text-xs text-slate-300 bg-jw-bg border border-jw-border rounded-xl p-2.5">"${item.notes}"</p></div>`).join('');
@@ -1055,6 +1146,10 @@
     // =========================================================================
     // ÁREA DO TREINADOR
     // =========================================================================
+    function setCoachDay(day) {
+      document.getElementById('cf-day').value = day;
+    }
+
     function renderCoachWorkoutsList() {
       const list = document.getElementById('coach-workouts-list');
       list.innerHTML = WORKOUTS.map(w => `
@@ -1065,17 +1160,36 @@
             <p class="text-[10px] text-jw-muted truncate">${w.subtitle} • ${w.estimatedDist}</p>
           </div>
           <div class="flex gap-1.5 shrink-0">
-            <button onclick="editCoachWorkout('${w.id}')" class="p-2 rounded-lg bg-jw-bg border border-jw-border text-jw-cyan hover:border-jw-cyan transition"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
-            <button onclick="deleteCoachWorkout('${w.id}')" class="p-2 rounded-lg bg-jw-bg border border-jw-border text-jw-muted hover:text-red-400 hover:border-red-400/50 transition"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+            <button onclick="duplicateCoachWorkout('${w.id}')" title="Duplicar treino" class="p-2 rounded-lg bg-jw-bg border border-jw-border text-jw-neon hover:border-jw-neon transition"><i data-lucide="copy" class="w-3.5 h-3.5"></i></button>
+            <button onclick="editCoachWorkout('${w.id}')" title="Editar treino" class="p-2 rounded-lg bg-jw-bg border border-jw-border text-jw-cyan hover:border-jw-cyan transition"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+            <button onclick="deleteCoachWorkout('${w.id}')" title="Excluir treino" class="p-2 rounded-lg bg-jw-bg border border-jw-border text-jw-muted hover:text-red-400 hover:border-red-400/50 transition"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
           </div>
         </div>
       `).join('');
       refreshIcons();
     }
+
+    function duplicateCoachWorkout(id) {
+      const base = WORKOUTS.find(w => w.id === id);
+      if (!base) return;
+      const newId = `${base.id}_${Date.now()}`;
+      const copy = JSON.parse(JSON.stringify(base));
+      copy.id = newId;
+      copy.title = `${base.title} (Cópia)`;
+      copy.blocks = copy.blocks.map((b, i) => ({ ...b, id: `${newId}-b${i + 1}` }));
+      WORKOUTS.push(copy);
+      saveWorkouts();
+      renderCoachWorkoutsList();
+      renderWorkoutSelector();
+      refreshIcons();
+      showToast('Treino duplicado para a semana!');
+    }
+
     function startNewWorkout() {
       document.getElementById('coach-form-title').textContent = 'Adicionar Novo Treino';
       ['cf-id','cf-day','cf-title','cf-subtitle','cf-time','cf-dist','cf-tag','cf-b1','cf-b2','cf-reps','cf-rest','cf-b3'].forEach(id => document.getElementById(id).value = '');
     }
+
     function editCoachWorkout(id) {
       const w = WORKOUTS.find(item => item.id === id);
       if (!w) return;
@@ -1093,6 +1207,7 @@
       document.getElementById('cf-rest').value = w.blocks[1]?.rest || '';
       document.getElementById('cf-b3').value = w.blocks[2]?.title || '';
     }
+
     function deleteCoachWorkout(id) {
       if (WORKOUTS.length <= 1) { showToast('Mantenha pelo menos 1 treino.', 'error'); return; }
       WORKOUTS = WORKOUTS.filter(w => w.id !== id);
@@ -1102,6 +1217,7 @@
       renderWorkoutView();
       showToast('Treino excluído.', 'info');
     }
+
     function saveCoachWorkout() {
       const id = document.getElementById('cf-id').value || ('w_' + Date.now());
       const day = (document.getElementById('cf-day').value.trim() || 'NOV').toUpperCase();
