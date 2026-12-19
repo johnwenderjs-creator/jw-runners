@@ -350,4 +350,114 @@
         </div>
       </div>
 
-      <div class="bg
+      <div class="bg-jw-card border border-jw-border rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-white flex items-center gap-2">
+            <i data-lucide="sliders-horizontal" class="w-4 h-4 text-jw-neon"></i>
+            Configurar Séries
+          </h3>
+          <button onclick="applyWedPreset()" class="text-[11px] font-bold text-jw-neon hover:underline">Preset Quarta (7x 200m)</button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label for="cfg-sets" class="text-[11px] font-semibold text-jw-muted block mb-1">Séries</label>
+            <input id="cfg-sets" type="number" min="1" max="30" value="7" onchange="syncTimerConfig()"
+              class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2 text-sm font-bold text-center text-white focus:outline-none focus:border-jw-neon" />
+          </div>
+          <div>
+            <label for="cfg-work" class="text-[11px] font-semibold text-jw-muted block mb-1">Tiro (seg)</label>
+            <input id="cfg-work" type="number" min="5" max="1800" value="42" onchange="syncTimerConfig()"
+              class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2 text-sm font-bold text-center text-jw-neon focus:outline-none focus:border-jw-neon" />
+          </div>
+          <div>
+            <label for="cfg-rest" class="text-[11px] font-semibold text-jw-muted block mb-1">Pausa (seg)</label>
+            <input id="cfg-rest" type="number" min="0" max="600" value="90" onchange="syncTimerConfig()"
+              class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2 text-sm font-bold text-center text-jw-cyan focus:outline-none focus:border-jw-cyan" />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-1">
+          <span class="text-xs text-jw-muted">Alerta sonoro na troca de fase</span>
+          <label class="inline-flex items-center cursor-pointer">
+            <input id="cfg-sound" type="checkbox" checked class="sr-only peer" />
+            <div class="w-10 h-5 bg-jw-bg border border-jw-border rounded-full peer peer-checked:bg-jw-neon relative transition after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white peer-checked:after:bg-black after:rounded-full after:h-3.5 after:w-3.5 after:transition-all peer-checked:after:translate-x-5"></div>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 4: HISTÓRICO -->
+    <section id="tab-historico" class="tab-panel space-y-4">
+      <div class="bg-jw-card border border-jw-border rounded-2xl p-4 flex items-center justify-between gap-3">
+        <div>
+          <h2 class="text-sm font-bold text-white">Treinos Concluídos</h2>
+          <p class="text-[11px] text-jw-muted">Salvo localmente no seu celular</p>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="copyHistoryToWhatsApp()"
+            class="px-3 py-2 rounded-xl bg-jw-neon text-black text-xs font-black flex items-center gap-1.5 transition active:scale-95">
+            <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+            WhatsApp
+          </button>
+          <button onclick="clearHistory()"
+            class="p-2 rounded-xl bg-jw-bg border border-jw-border hover:border-red-500/60 text-jw-muted hover:text-red-400 transition"
+            title="Limpar histórico">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+      <div id="history-list" class="space-y-3"></div>
+    </section>
+
+    <!-- ABA 5: ÁREA DO TREINADOR (ACESSO DIRETO, SEM SENHA) -->
+    <section id="tab-treinador" class="tab-panel space-y-4">
+      <div class="bg-jw-card border border-jw-border rounded-2xl p-4 flex items-center justify-between">
+        <div>
+          <h2 class="text-sm font-black text-white flex items-center gap-2">
+            <i data-lucide="clipboard-edit" class="w-4 h-4 text-jw-neon"></i>
+            Painel do Treinador
+          </h2>
+          <p class="text-[11px] text-jw-muted">Crie ou edite os treinos salvos neste aparelho</p>
+        </div>
+      </div>
+
+      <!-- Lista de Treinos Existentes -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-jw-muted">Treinos Cadastrados</h3>
+          <button onclick="startNewWorkout()" class="text-xs font-bold text-jw-neon flex items-center gap-1 hover:underline">
+            <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i> Novo Treino
+          </button>
+        </div>
+        <div id="coach-workouts-list" class="space-y-2"></div>
+      </div>
+
+      <!-- Formulário de Treino -->
+      <div class="bg-jw-card border border-jw-border rounded-2xl p-4 space-y-3">
+        <h3 id="coach-form-title" class="text-sm font-black text-white">Adicionar Novo Treino</h3>
+        <input type="hidden" id="cf-id" />
+
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="text-[10px] font-bold text-jw-muted uppercase block mb-1">Dia</label>
+            <input id="cf-day" type="text" placeholder="QUA" maxlength="4"
+              class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2 text-xs font-bold text-white uppercase focus:outline-none focus:border-jw-neon" />
+          </div>
+          <div class="col-span-2">
+            <label class="text-[10px] font-bold text-jw-muted uppercase block mb-1">Título</label>
+            <input id="cf-title" type="text" placeholder="Ex: Treino Quinta-feira!"
+              class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-jw-neon" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <div class="col-span-3">
+            <label class="text-[10px] font-bold text-jw-muted uppercase block mb-1">Subtítulo / Foco</label>
+            <input id="cf-subtitle" type="text" placeholder="Ex: Fartlek Aeróbico"
+              class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-jw-neon" />
+          </div>
+          <div>
+            <label class="text-[10px] font-bold text-jw-muted uppercase block mb-1">Tempo Est.</label>
+            <input id="cf-time" type="text" placeholder="~45 min"
+              class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2 text-
