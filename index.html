@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0B0D10" />
-  <title> JW Runners</title>
+  <title>JW RUNNERS</title>
 
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -27,9 +27,9 @@
               card: '#14181F',
               cardHover: '#1A2029',
               border: '#232934',
-              neon: '#B8FF2C',
-              neonDark: '#8FCC18',
-              cyan: '#00E5FF',
+              neon: '#00E5FF',
+              neonDark: '#00B8D4',
+              cyan: '#38BDF8',
               muted: '#8B95A5',
             }
           }
@@ -58,7 +58,7 @@
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .glow-neon { box-shadow: 0 0 20px rgba(184, 255, 44, 0.22); }
+    .glow-neon { box-shadow: 0 0 20px rgba(0, 229, 255, 0.24); }
     .timer-ring-progress {
       transition: stroke-dashoffset 0.25s linear, stroke 0.25s ease;
       transform: rotate(-90deg);
@@ -76,15 +76,12 @@
     <div class="max-w-lg mx-auto px-4 py-3.5 flex items-center justify-between">
       <div class="flex items-center gap-2.5">
         <div class="w-9 h-9 rounded-xl bg-white text-black flex items-center justify-center font-black italic tracking-tighter text-base shadow-sm">
-          AV
+          JW
         </div>
         <div class="leading-none">
           <div class="flex items-baseline gap-1.5">
-            <span class="text-white font-black italic tracking-tight text-base">AV RUNNERS</span>
+            <span class="text-white font-black italic tracking-tight text-base">JW RUNNERS</span>
           </div>
-          <span class="text-[10px] font-semibold tracking-[0.14em] uppercase text-jw-neon block mt-0.5">
-            Hybrid Training
-          </span>
         </div>
       </div>
 
@@ -104,19 +101,9 @@
     <!-- ABA 1: TREINOS -->
     <section id="tab-treinos" class="tab-panel active space-y-4">
       <div>
-        <div class="flex items-center justify-between gap-2 mb-2">
+        <div class="flex items-center justify-between mb-2">
           <h2 class="text-xs font-bold uppercase tracking-wider text-jw-muted">Plano da Semana</h2>
-          <div class="flex items-center gap-2">
-            <select id="weekly-goal-select" onchange="setWeeklyGoal(this.value)"
-              class="bg-jw-card border border-jw-border rounded-lg px-2 py-0.5 text-[11px] font-bold text-white focus:outline-none focus:border-jw-neon">
-              <option value="3">Meta: 3 dias</option>
-              <option value="4">Meta: 4 dias</option>
-              <option value="5" selected>Meta: 5 dias</option>
-              <option value="6">Meta: 6 dias</option>
-              <option value="7">Meta: 7 dias</option>
-            </select>
-            <span id="week-progress-label" class="text-xs font-semibold text-jw-neon">0/5 concluídos</span>
-          </div>
+          <span id="week-progress-label" class="text-xs font-semibold text-jw-neon">0/3 concluídos</span>
         </div>
         <div id="workout-selector" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
       </div>
@@ -337,7 +324,7 @@
           <svg class="w-full h-full" viewBox="0 0 220 220">
             <circle cx="110" cy="110" r="96" fill="none" stroke="#1E242E" stroke-width="12" />
             <circle id="timer-ring" class="timer-ring-progress" cx="110" cy="110" r="96" fill="none"
-              stroke="#B8FF2C" stroke-width="12" stroke-linecap="round"
+              stroke="#00E5FF" stroke-width="12" stroke-linecap="round"
               stroke-dasharray="603.19" stroke-dashoffset="0" />
           </svg>
           <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
@@ -428,7 +415,7 @@
             <i data-lucide="clipboard-edit" class="w-4 h-4 text-jw-neon"></i>
             Painel do Treinador
           </h2>
-          <p class="text-[11px] text-jw-muted">Crie, duplique ou edite os treinos da semana</p>
+          <p class="text-[11px] text-jw-muted">Crie ou edite os treinos salvos neste aparelho</p>
         </div>
         <button onclick="coachLogout()"
           class="px-3 py-1.5 rounded-xl bg-jw-bg border border-jw-border text-xs font-bold text-jw-muted hover:text-red-400 transition">
@@ -455,7 +442,7 @@
         <div class="grid grid-cols-3 gap-2">
           <div>
             <label class="text-[10px] font-bold text-jw-muted uppercase block mb-1">Dia</label>
-            <input id="cf-day" type="text" placeholder="QUI" maxlength="4"
+            <input id="cf-day" type="text" placeholder="QUA" maxlength="4"
               class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2 text-xs font-bold text-white uppercase focus:outline-none focus:border-jw-neon" />
           </div>
           <div class="col-span-2">
@@ -463,16 +450,6 @@
             <input id="cf-title" type="text" placeholder="Ex: Treino Quinta-feira!"
               class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-jw-neon" />
           </div>
-        </div>
-
-        <div class="flex flex-wrap gap-1.5">
-          <button type="button" onclick="setCoachDay('SEG')" class="px-2 py-1 rounded-md bg-jw-bg border border-jw-border text-[10px] font-bold hover:border-jw-neon">SEG</button>
-          <button type="button" onclick="setCoachDay('TER')" class="px-2 py-1 rounded-md bg-jw-bg border border-jw-border text-[10px] font-bold hover:border-jw-neon">TER</button>
-          <button type="button" onclick="setCoachDay('QUA')" class="px-2 py-1 rounded-md bg-jw-bg border border-jw-border text-[10px] font-bold hover:border-jw-neon">QUA</button>
-          <button type="button" onclick="setCoachDay('QUI')" class="px-2 py-1 rounded-md bg-jw-bg border border-jw-border text-[10px] font-bold hover:border-jw-neon">QUI</button>
-          <button type="button" onclick="setCoachDay('SEX')" class="px-2 py-1 rounded-md bg-jw-bg border border-jw-border text-[10px] font-bold hover:border-jw-neon">SEX</button>
-          <button type="button" onclick="setCoachDay('SÁB')" class="px-2 py-1 rounded-md bg-jw-bg border border-jw-border text-[10px] font-bold hover:border-jw-neon">SÁB</button>
-          <button type="button" onclick="setCoachDay('DOM')" class="px-2 py-1 rounded-md bg-jw-bg border border-jw-border text-[10px] font-bold hover:border-jw-neon">DOM</button>
         </div>
 
         <div class="grid grid-cols-3 gap-2">
@@ -570,67 +547,6 @@
 
     const DEFAULT_WORKOUTS = [
       {
-        id: 'segunda',
-        dayShort: 'SEG',
-        title: 'Rodagem + Educativos',
-        subtitle: 'Base Aeróbica & Técnica',
-        estimatedTime: '~45 min',
-        estimatedDist: '6.0 km',
-        tag: 'BASE',
-        tagColor: 'bg-jw-cyan/20 text-jw-cyan',
-        blocks: [
-          {
-            id: 's-b1', type: 'simple', phase: 'Bloco 1 • Mobilidade',
-            title: '10 min Mobilidade + Educativos', pace: 'Sem pressão', zone: 'Técnica',
-            zoneClass: 'bg-purple-500/15 text-purple-300 border-purple-500/30', icon: 'sparkles',
-            notes: 'Skipping baixo/alto, anfersen e deslocamento lateral (2 séries de 20m cada).'
-          },
-          {
-            id: 's-b2', type: 'simple', phase: 'Bloco 2 • Treino Principal',
-            title: '30 min Rodagem Confortável', pace: '05:45 a 06:05 /km', zone: 'Z2 • Aeróbica',
-            zoneClass: 'bg-blue-500/15 text-blue-400 border-blue-500/30', icon: 'route',
-            notes: 'Ritmo constante, postura ereta e cadência leve.'
-          },
-          {
-            id: 's-b3', type: 'intervals', phase: 'Bloco 3 • Acelerações',
-            title: '4 x 100m Progressivos', pace: 'Livre forte (85%)', rest: '45 seg caminhando',
-            reps: 4, repLabel: 'Reta', zone: 'Z4 • Técnica',
-            zoneClass: 'bg-amber-500/15 text-amber-400 border-amber-500/30', icon: 'trending-up',
-            timerPreset: { sets: 4, work: 20, rest: 45, subtitle: '100m progressivo' }
-          }
-        ]
-      },
-      {
-        id: 'terca',
-        dayShort: 'TER',
-        title: 'Força + Estabilidade',
-        subtitle: 'Core & Cadência',
-        estimatedTime: '~40 min',
-        estimatedDist: '4.0 km',
-        tag: 'FORÇA',
-        tagColor: 'bg-purple-500/20 text-purple-300',
-        blocks: [
-          {
-            id: 't-b1', type: 'simple', phase: 'Bloco 1 • Ativação',
-            title: '10 min Mobilidade + Glúteo Médio', pace: 'Sem pressão', zone: 'Z1',
-            zoneClass: 'bg-blue-500/15 text-blue-400 border-blue-500/30', icon: 'sparkles',
-            notes: 'Tornozelo, quadril e prancha anti-rotação.'
-          },
-          {
-            id: 't-b2', type: 'simple', phase: 'Bloco 2 • Principal',
-            title: '25 min Ritmo Controlado', pace: '05:30 a 05:50 /km', zone: 'Z2 / Z3',
-            zoneClass: 'bg-amber-500/15 text-amber-400 border-amber-500/30', icon: 'flame',
-            notes: 'Mantenha postura firme e cadência constante.'
-          },
-          {
-            id: 't-b3', type: 'simple', phase: 'Bloco 3 • Fechamento',
-            title: '5 min Soltura + Alongamento', pace: 'Livre', zone: 'Z1',
-            zoneClass: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30', icon: 'wind',
-            notes: 'Priorize panturrilhas e flexores de quadril.'
-          }
-        ]
-      },
-      {
         id: 'quarta',
         dayShort: 'QUA',
         title: 'Treino Quarta-feira!',
@@ -662,32 +578,33 @@
         ]
       },
       {
-        id: 'quinta',
-        dayShort: 'QUI',
-        title: 'Rodagem Leve',
-        subtitle: 'Recuperação Ativa',
-        estimatedTime: '~40 min',
-        estimatedDist: '5.5 km',
-        tag: 'LEVE',
-        tagColor: 'bg-emerald-500/20 text-emerald-300',
+        id: 'segunda',
+        dayShort: 'SEG',
+        title: 'Rodagem + Educativos',
+        subtitle: 'Base Aeróbica & Técnica',
+        estimatedTime: '~45 min',
+        estimatedDist: '6.0 km',
+        tag: 'BASE',
+        tagColor: 'bg-jw-cyan/20 text-jw-cyan',
         blocks: [
           {
-            id: 'qn-b1', type: 'simple', phase: 'Bloco 1 • Aquecimento',
-            title: '5 min Caminhada + Trote', pace: '06:15+ /km', zone: 'Z1',
-            zoneClass: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30', icon: 'footprints',
-            notes: 'Entrar no ritmo sem pressa.'
+            id: 's-b1', type: 'simple', phase: 'Bloco 1 • Mobilidade',
+            title: '10 min Mobilidade + Educativos', pace: 'Sem pressão', zone: 'Técnica',
+            zoneClass: 'bg-purple-500/15 text-purple-300 border-purple-500/30', icon: 'sparkles',
+            notes: 'Skipping baixo/alto, anfersen e deslocamento lateral (2 séries de 20m cada).'
           },
           {
-            id: 'qn-b2', type: 'simple', phase: 'Bloco 2 • Principal',
-            title: '30 min Corrida Contínua Leve', pace: '05:55 a 06:20 /km', zone: 'Z2',
+            id: 's-b2', type: 'simple', phase: 'Bloco 2 • Treino Principal',
+            title: '30 min Rodagem Confortável', pace: '05:45 a 06:05 /km', zone: 'Z2 • Aeróbica',
             zoneClass: 'bg-blue-500/15 text-blue-400 border-blue-500/30', icon: 'route',
-            notes: 'Conversa fluida durante todo o percurso.'
+            notes: 'Ritmo constante, postura ereta e cadência leve.'
           },
           {
-            id: 'qn-b3', type: 'simple', phase: 'Bloco 3 • Desaquecimento',
-            title: '5 min Soltura', pace: 'Z1', zone: 'Z1',
-            zoneClass: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30', icon: 'wind',
-            notes: 'Hidratação e mobilidade leve.'
+            id: 's-b3', type: 'intervals', phase: 'Bloco 3 • Acelerações',
+            title: '4 x 100m Progressivos', pace: 'Livre forte (85%)', rest: '45 seg caminhando',
+            reps: 4, repLabel: 'Reta', zone: 'Z4 • Técnica',
+            zoneClass: 'bg-amber-500/15 text-amber-400 border-amber-500/30', icon: 'trending-up',
+            timerPreset: { sets: 4, work: 20, rest: 45, subtitle: '100m progressivo' }
           }
         ]
       },
@@ -723,16 +640,14 @@
       }
     ];
 
-    const STORAGE_KEY_WORKOUTS = 'jw_runners_workouts_v2';
+    const STORAGE_KEY_WORKOUTS = 'jw_runners_workouts_v1';
     const STORAGE_KEY_PROGRESS = 'jw_runners_progress_v1';
     const STORAGE_KEY_HISTORY = 'jw_runners_history_v1';
     const STORAGE_KEY_COACH_PWD = 'jw_runners_coach_pwd_v1';
-    const STORAGE_KEY_GOAL = 'jw_runners_weekly_goal_v1';
 
     let WORKOUTS = JSON.parse(localStorage.getItem(STORAGE_KEY_WORKOUTS) || 'null') || DEFAULT_WORKOUTS;
     let progressState = JSON.parse(localStorage.getItem(STORAGE_KEY_PROGRESS) || '{}');
     let historyList = JSON.parse(localStorage.getItem(STORAGE_KEY_HISTORY) || '[]');
-    let weeklyGoal = Math.min(7, Math.max(1, parseInt(localStorage.getItem(STORAGE_KEY_GOAL) || '5', 10) || 5));
     let currentWorkoutId = WORKOUTS[0]?.id || '';
     let selectedPSE = null;
     let coachUnlocked = false;
@@ -741,13 +656,6 @@
     function saveProgress() { localStorage.setItem(STORAGE_KEY_PROGRESS, JSON.stringify(progressState)); }
     function saveHistory() { localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(historyList)); }
     function getCoachPwd() { return localStorage.getItem(STORAGE_KEY_COACH_PWD) || 'jw2026'; }
-
-    function setWeeklyGoal(val) {
-      weeklyGoal = Math.min(7, Math.max(1, parseInt(val, 10) || 5));
-      localStorage.setItem(STORAGE_KEY_GOAL, String(weeklyGoal));
-      renderWorkoutSelector();
-      refreshIcons();
-    }
 
     function showToast(message, type = 'success') {
       const container = document.getElementById('toast-container');
@@ -809,9 +717,7 @@
     function renderWorkoutSelector() {
       const container = document.getElementById('workout-selector');
       const doneIds = new Set(historyList.map(h => h.workoutId));
-      const goalSelect = document.getElementById('weekly-goal-select');
-      if (goalSelect) goalSelect.value = String(weeklyGoal);
-      document.getElementById('week-progress-label').textContent = `${getWorkoutDoneCount()}/${weeklyGoal} concluídos`;
+      document.getElementById('week-progress-label').textContent = `${getWorkoutDoneCount()}/${WORKOUTS.length} concluídos`;
 
       container.innerHTML = WORKOUTS.map(w => {
         const active = w.id === currentWorkoutId;
@@ -962,7 +868,7 @@
 
     function getPseColor(val) {
       if (val <= 3) return 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40';
-      if (val <= 5) return 'bg-lime-500/20 text-lime-300 border-lime-500/40';
+      if (val <= 5) return 'bg-sky-500/20 text-sky-300 border-sky-500/40';
       if (val <= 7) return 'bg-amber-500/20 text-amber-400 border-amber-500/40';
       if (val <= 9) return 'bg-orange-500/20 text-orange-400 border-orange-500/40';
       return 'bg-red-500/20 text-red-400 border-red-500/40';
@@ -1081,10 +987,10 @@
       const ring = document.getElementById('timer-ring');
       ring.style.strokeDashoffset = RING_C * (1 - (timerState.phaseTotal > 0 ? timerState.remaining / timerState.phaseTotal : 0));
       const badge = document.getElementById('timer-phase-badge');
-      if (timerState.phase === 'work') { badge.textContent = `TIRO ${timerState.currentSet}/${timerConfig.sets}`; badge.className = 'px-3 py-1 rounded-full text-xs font-black uppercase bg-jw-neon text-black'; ring.style.stroke = '#B8FF2C'; }
-      else if (timerState.phase === 'rest') { badge.textContent = 'DESCANSO'; badge.className = 'px-3 py-1 rounded-full text-xs font-black uppercase bg-jw-cyan text-black'; ring.style.stroke = '#00E5FF'; }
+      if (timerState.phase === 'work') { badge.textContent = `TIRO ${timerState.currentSet}/${timerConfig.sets}`; badge.className = 'px-3 py-1 rounded-full text-xs font-black uppercase bg-jw-neon text-black'; ring.style.stroke = '#00E5FF'; }
+      else if (timerState.phase === 'rest') { badge.textContent = 'DESCANSO'; badge.className = 'px-3 py-1 rounded-full text-xs font-black uppercase bg-jw-cyan text-black'; ring.style.stroke = '#38BDF8'; }
       else if (timerState.phase === 'done') { badge.textContent = 'CONCLUÍDO!'; badge.className = 'px-3 py-1 rounded-full text-xs font-black uppercase bg-emerald-400 text-black'; ring.style.stroke = '#34D399'; }
-      else { badge.textContent = 'PRONTO'; badge.className = 'px-3 py-1 rounded-full text-xs font-black uppercase bg-jw-border text-white'; ring.style.stroke = '#B8FF2C'; }
+      else { badge.textContent = 'PRONTO'; badge.className = 'px-3 py-1 rounded-full text-xs font-black uppercase bg-jw-border text-white'; ring.style.stroke = '#00E5FF'; }
       document.getElementById('btn-timer-start').innerHTML = timerState.running ? `<i data-lucide="pause" class="w-5 h-5 fill-black"></i> Pausar` : `<i data-lucide="play" class="w-5 h-5 fill-black"></i> ${timerState.phase === 'ready' || timerState.phase === 'done' ? 'Iniciar' : 'Continuar'}`;
       refreshIcons();
     }
@@ -1136,7 +1042,7 @@
     }
     function copyHistoryToWhatsApp() {
       if (!historyList.length) { showToast('Nenhum treino no histórico.', 'error'); return; }
-      const text = ['*AV Runners Hybrid Training — Resumo*', ...historyList.slice(0, 5).map(h => `\n• *${h.workoutTitle}* (${h.date})\n  Dist: ${h.distance} | Tempo: ${h.duration} | PSE: ${h.pse}/10\n  Obs: ${h.notes}`)].join('\n');
+      const text = ['*JW RUNNERS — Resumo*', ...historyList.slice(0, 5).map(h => `\n• *${h.workoutTitle}* (${h.date})\n  Dist: ${h.distance} | Tempo: ${h.duration} | PSE: ${h.pse}/10\n  Obs: ${h.notes}`)].join('\n');
       const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
       try { document.execCommand('copy'); showToast('Resumo copiado para o WhatsApp!'); } catch (e) { showToast('Erro ao copiar.', 'error'); }
       document.body.removeChild(ta);
@@ -1146,10 +1052,6 @@
     // =========================================================================
     // ÁREA DO TREINADOR
     // =========================================================================
-    function setCoachDay(day) {
-      document.getElementById('cf-day').value = day;
-    }
-
     function renderCoachWorkoutsList() {
       const list = document.getElementById('coach-workouts-list');
       list.innerHTML = WORKOUTS.map(w => `
@@ -1160,36 +1062,17 @@
             <p class="text-[10px] text-jw-muted truncate">${w.subtitle} • ${w.estimatedDist}</p>
           </div>
           <div class="flex gap-1.5 shrink-0">
-            <button onclick="duplicateCoachWorkout('${w.id}')" title="Duplicar treino" class="p-2 rounded-lg bg-jw-bg border border-jw-border text-jw-neon hover:border-jw-neon transition"><i data-lucide="copy" class="w-3.5 h-3.5"></i></button>
-            <button onclick="editCoachWorkout('${w.id}')" title="Editar treino" class="p-2 rounded-lg bg-jw-bg border border-jw-border text-jw-cyan hover:border-jw-cyan transition"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
-            <button onclick="deleteCoachWorkout('${w.id}')" title="Excluir treino" class="p-2 rounded-lg bg-jw-bg border border-jw-border text-jw-muted hover:text-red-400 hover:border-red-400/50 transition"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+            <button onclick="editCoachWorkout('${w.id}')" class="p-2 rounded-lg bg-jw-bg border border-jw-border text-jw-cyan hover:border-jw-cyan transition"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+            <button onclick="deleteCoachWorkout('${w.id}')" class="p-2 rounded-lg bg-jw-bg border border-jw-border text-jw-muted hover:text-red-400 hover:border-red-400/50 transition"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
           </div>
         </div>
       `).join('');
       refreshIcons();
     }
-
-    function duplicateCoachWorkout(id) {
-      const base = WORKOUTS.find(w => w.id === id);
-      if (!base) return;
-      const newId = `${base.id}_${Date.now()}`;
-      const copy = JSON.parse(JSON.stringify(base));
-      copy.id = newId;
-      copy.title = `${base.title} (Cópia)`;
-      copy.blocks = copy.blocks.map((b, i) => ({ ...b, id: `${newId}-b${i + 1}` }));
-      WORKOUTS.push(copy);
-      saveWorkouts();
-      renderCoachWorkoutsList();
-      renderWorkoutSelector();
-      refreshIcons();
-      showToast('Treino duplicado para a semana!');
-    }
-
     function startNewWorkout() {
       document.getElementById('coach-form-title').textContent = 'Adicionar Novo Treino';
       ['cf-id','cf-day','cf-title','cf-subtitle','cf-time','cf-dist','cf-tag','cf-b1','cf-b2','cf-reps','cf-rest','cf-b3'].forEach(id => document.getElementById(id).value = '');
     }
-
     function editCoachWorkout(id) {
       const w = WORKOUTS.find(item => item.id === id);
       if (!w) return;
@@ -1207,7 +1090,6 @@
       document.getElementById('cf-rest').value = w.blocks[1]?.rest || '';
       document.getElementById('cf-b3').value = w.blocks[2]?.title || '';
     }
-
     function deleteCoachWorkout(id) {
       if (WORKOUTS.length <= 1) { showToast('Mantenha pelo menos 1 treino.', 'error'); return; }
       WORKOUTS = WORKOUTS.filter(w => w.id !== id);
@@ -1217,7 +1099,6 @@
       renderWorkoutView();
       showToast('Treino excluído.', 'info');
     }
-
     function saveCoachWorkout() {
       const id = document.getElementById('cf-id').value || ('w_' + Date.now());
       const day = (document.getElementById('cf-day').value.trim() || 'NOV').toUpperCase();
