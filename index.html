@@ -299,6 +299,26 @@
       }
     };
 
+    const WEEK_ORDER = ['SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SAB', 'SÁB', 'DOM'];
+
+    const dayRank = (dayShort = '') => {
+      const clean = dayShort
+        .toUpperCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .trim();
+      const idx = WEEK_ORDER.indexOf(clean === 'SAB' ? 'SÁB' : clean);
+      if (idx !== -1) return idx;
+      const normIdx = WEEK_ORDER.map(d => d.normalize('NFD').replace(/[\u0300-\u036f]/g, '')).indexOf(clean);
+      return normIdx === -1 ? 99 : normIdx;
+    };
+
+    const sortWorkoutsByWeek = (workouts = []) =>
+      cloneData(workouts).sort((a, b) => {
+        const diff = dayRank(a.dayShort) - dayRank(b.dayShort);
+        return diff !== 0 ? diff : String(a.title || '').localeCompare(String(b.title || ''));
+      });
+
     const DEFAULT_WORKOUTS = [
       {
         id: 'quarta', dayShort: 'QUA', title: 'Treino Quarta-feira!', subtitle: 'Intervalado de Velocidade',
@@ -316,10 +336,10 @@
     let currentAthleteId = null;
     let coachTargetId = null;
     let coachRoster = [];
-    let coachWorkouts = cloneData(DEFAULT_WORKOUTS);
+    let coachWorkouts = sortWorkoutsByWeek(DEFAULT_WORKOUTS);
     let coachDayIndex = 0;
 
-    let athleteData = { name: '', dob: '', workouts: cloneData(DEFAULT_WORKOUTS), progress: {}, history: [] };
+    let athleteData = { name: '', dob: '', workouts: sortWorkoutsByWeek(DEFAULT_WORKOUTS), progress: {}, history: [] };
     let currentWorkoutId = 'quarta';
     let selectedPSE = null;
     let coachUnlocked = false;
@@ -358,9 +378,16 @@
       const ref = doc(db, 'athletes', id);
       const snap = await getDoc(ref);
       if (snap.exists()) {
-        athleteData = { workouts: cloneData(DEFAULT_WORKOUTS), progress: {}, history: [], ...snap.data() };
+        const raw = snap.data();
+        athleteData = {
+          workouts: sortWorkoutsByWeek(Array.isArray(raw.workouts) && raw.workouts.length ? raw.workouts : DEFAULT_WORKOUTS),
+          progress: {},
+          history: [],
+          ...raw
+        };
+        athleteData.workouts = sortWorkoutsByWeek(athleteData.workouts);
       } else {
-        athleteData = { name, dob, workouts: cloneData(DEFAULT_WORKOUTS), progress: {}, history: [], updatedAt: serverTimestamp() };
+        athleteData = { name, dob, workouts: sortWorkoutsByWeek(DEFAULT_WORKOUTS), progress: {}, history: [], updatedAt: serverTimestamp() };
         await setDoc(ref, athleteData);
       }
       currentWorkoutId = athleteData.workouts[0]?.id || 'quarta';
@@ -388,7 +415,7 @@
         b.classList.toggle('text-jw-muted', !active);
       });
       if (tabId === 'treinador' && coachUnlocked) {
-        if (!Array.isArray(coachWorkouts) || !coachWorkouts.length) coachWorkouts = cloneData(DEFAULT_WORKOUTS);
+        if (!Array.isArray(coachWorkouts) || !coachWorkouts.length) coachWorkouts = sortWorkoutsByWeek(DEFAULT_WORKOUTS);
         renderCoachDayEditor();
       }
       refreshIcons();
@@ -422,7 +449,7 @@
       if (coachTargetId) {
         await window.coachSelectAthlete(coachTargetId);
       } else {
-        coachWorkouts = cloneData(DEFAULT_WORKOUTS);
+        coachWorkouts = sortWorkoutsByWeek(DEFAULT_WORKOUTS);
         coachDayIndex = 0;
         renderCoachDayEditor();
       }
@@ -445,14 +472,16 @@
       }
 
       const stamp = Date.now();
-      const clonedWorkouts = sourceWorkouts.map((w, wi) => ({
-        ...cloneData(w),
-        id: `${(w.dayShort || 'dia').toLowerCase().replace(/[^a-z0-9]/g, '')}_${stamp}_${wi}`,
-        blocks: (w.blocks || []).map((b, bi) => ({
-          ...cloneData(b),
-          id: `b_${stamp}_${wi}_${bi}`
+      const clonedWorkouts = sortWorkoutsByWeek(
+        sourceWorkouts.map((w, wi) => ({
+          ...cloneData(w),
+          id: `${(w.dayShort || 'dia').toLowerCase().replace(/[^a-z0-9]/g, '')}_${stamp}_${wi}`,
+          blocks: (w.blocks || []).map((b, bi) => ({
+            ...cloneData(b),
+            id: `b_${stamp}_${wi}_${bi}`
+          }))
         }))
-      }));
+      );
 
       coachWorkouts = clonedWorkouts;
       coachDayIndex = 0;
@@ -473,7 +502,7 @@
       const dob = document.getElementById('new-ath-dob').value.trim();
       if (!name || !dob) { showToast('Informe nome e data de nascimento.', 'error'); return; }
       const id = normalizeKey(name, dob);
-      const payload = { name, dob, workouts: cloneData(DEFAULT_WORKOUTS), progress: {}, history: [], updatedAt: serverTimestamp() };
+      const payload = { name, dob, workouts: sortWorkoutsByWeek(DEFAULT_WORKOUTS), progress: {}, history: [], updatedAt: serverTimestamp() };
       await setDoc(doc(db, 'athletes', id), payload, { merge: true });
       document.getElementById('new-ath-name').value = '';
       document.getElementById('new-ath-dob').value = '';
@@ -487,7 +516,7 @@
       const snap = await getDoc(doc(db, 'athletes', id));
       if (!snap.exists()) return;
       const d = snap.data();
-      coachWorkouts = cloneData(Array.isArray(d.workouts) && d.workouts.length ? d.workouts : DEFAULT_WORKOUTS);
+      coachWorkouts = sortWorkoutsByWeek(Array.isArray(d.workouts) && d.workouts.length ? d.workouts : DEFAULT_WORKOUTS);
       coachDayIndex = 0;
       renderCoachDayEditor();
 
@@ -502,7 +531,7 @@
     };
 
     function syncFormToCoachWorkouts() {
-      if (!Array.isArray(coachWorkouts) || !coachWorkouts.length) coachWorkouts = cloneData(DEFAULT_WORKOUTS);
+      if (!Array.isArray(coachWorkouts) || !coachWorkouts.length) coachWorkouts = sortWorkoutsByWeek(DEFAULT_WORKOUTS);
       const w = coachWorkouts[coachDayIndex];
       if (!w) return;
 
@@ -534,7 +563,7 @@
     }
 
     function renderCoachDayEditor() {
-      if (!Array.isArray(coachWorkouts) || !coachWorkouts.length) coachWorkouts = cloneData(DEFAULT_WORKOUTS);
+      if (!Array.isArray(coachWorkouts) || !coachWorkouts.length) coachWorkouts = sortWorkoutsByWeek(DEFAULT_WORKOUTS);
       if (coachDayIndex < 0 || coachDayIndex >= coachWorkouts.length) coachDayIndex = 0;
 
       const pills = document.getElementById('coach-day-pills');
@@ -580,20 +609,22 @@
 
     window.switchCoachDay = (idx) => {
       try { syncFormToCoachWorkouts(); } catch (_) {}
-      coachDayIndex = idx;
+      coachWorkouts = sortWorkoutsByWeek(coachWorkouts);
+      coachDayIndex = Math.max(0, Math.min(idx, coachWorkouts.length - 1));
       renderCoachDayEditor();
     };
 
     window.addCoachDay = () => {
       try { syncFormToCoachWorkouts(); } catch (_) {}
-      if (!Array.isArray(coachWorkouts)) coachWorkouts = cloneData(DEFAULT_WORKOUTS);
+      if (!Array.isArray(coachWorkouts)) coachWorkouts = sortWorkoutsByWeek(DEFAULT_WORKOUTS);
 
       const usedDays = new Set(coachWorkouts.map(w => (w.dayShort || '').toUpperCase()));
       const suggestedDay = DAY_CYCLE.find(d => !usedDays.has(d)) || `D${coachWorkouts.length + 1}`;
       const stamp = Date.now();
+      const newId = `dia_${stamp}`;
 
       coachWorkouts.push({
-        id: `dia_${stamp}`,
+        id: newId,
         dayShort: suggestedDay,
         title: `Treino ${suggestedDay}`,
         subtitle: 'Rodagem Contínua',
@@ -604,9 +635,11 @@
         ]
       });
 
-      coachDayIndex = coachWorkouts.length - 1;
+      coachWorkouts = sortWorkoutsByWeek(coachWorkouts);
+      const nextIdx = coachWorkouts.findIndex(w => w.id === newId);
+      coachDayIndex = nextIdx >= 0 ? nextIdx : coachWorkouts.length - 1;
       renderCoachDayEditor();
-      showToast(`Dia ${suggestedDay} adicionado. Edite e salve no Firestore.`);
+      showToast(`Dia ${suggestedDay} adicionado na sequência. Edite e salve no Firestore.`);
     };
 
     window.removeCoachDay = () => {
@@ -615,7 +648,8 @@
         return;
       }
       coachWorkouts.splice(coachDayIndex, 1);
-      coachDayIndex = Math.max(0, coachDayIndex - 1);
+      coachWorkouts = sortWorkoutsByWeek(coachWorkouts);
+      coachDayIndex = Math.max(0, Math.min(coachDayIndex, coachWorkouts.length - 1));
       renderCoachDayEditor();
     };
 
@@ -644,13 +678,21 @@
     window.saveCoachWorkout = async () => {
       if (!coachTargetId) { showToast('Selecione ou crie um atleta primeiro.', 'error'); return; }
       try { syncFormToCoachWorkouts(); } catch (_) {}
-      await persistAthlete(coachTargetId, { workouts: cloneData(coachWorkouts) });
+
+      const activeId = coachWorkouts[coachDayIndex]?.id;
+      const ordered = sortWorkoutsByWeek(coachWorkouts);
+      coachWorkouts = ordered;
+      const foundIdx = ordered.findIndex(w => w.id === activeId);
+      coachDayIndex = foundIdx >= 0 ? foundIdx : 0;
+
+      await persistAthlete(coachTargetId, { workouts: cloneData(ordered) });
       if (coachTargetId === currentAthleteId) {
-        athleteData.workouts = cloneData(coachWorkouts);
+        athleteData.workouts = cloneData(ordered);
         currentWorkoutId = athleteData.workouts[coachDayIndex]?.id || athleteData.workouts[0].id;
         renderAll();
       }
-      showToast('Semana salva no Firestore do atleta!');
+      renderCoachDayEditor();
+      showToast('Semana salva e ordenada no Firestore!');
     };
 
     window.toggleBulkAll = (checked) => {
@@ -666,19 +708,21 @@
       for (const targetId of targets) {
         const snap = await getDoc(doc(db, 'athletes', targetId));
         const existing = snap.exists() ? (snap.data().workouts || []) : [];
-        const idx = existing.findIndex(w => w.dayShort === currentDayWorkout.dayShort);
+        const idx = existing.findIndex(w => dayRank(w.dayShort) === dayRank(currentDayWorkout.dayShort));
         const nextWorkouts = existing.length ? [...existing] : cloneData(DEFAULT_WORKOUTS);
         if (idx >= 0) nextWorkouts[idx] = currentDayWorkout;
         else nextWorkouts.push(currentDayWorkout);
-        await persistAthlete(targetId, { workouts: nextWorkouts });
-        if (targetId === currentAthleteId) { athleteData.workouts = nextWorkouts; renderAll(); }
+        const orderedNext = sortWorkoutsByWeek(nextWorkouts);
+        await persistAthlete(targetId, { workouts: orderedNext });
+        if (targetId === currentAthleteId) { athleteData.workouts = orderedNext; renderAll(); }
       }
-      showToast(`Treino enviado para ${targets.length} atleta(s)!`);
+      showToast(`Treino enviado e ordenado para ${targets.length} atleta(s)!`);
     };
 
     function renderAll() {
-      const w = athleteData.workouts.find(x => x.id === currentWorkoutId) || athleteData.workouts[0] || DEFAULT_WORKOUTS[0];
-      document.getElementById('workout-selector').innerHTML = athleteData.workouts.map(x => `
+      const orderedWorkouts = sortWorkoutsByWeek(athleteData.workouts || []);
+      const w = orderedWorkouts.find(x => x.id === currentWorkoutId) || orderedWorkouts[0] || DEFAULT_WORKOUTS[0];
+      document.getElementById('workout-selector').innerHTML = orderedWorkouts.map(x => `
         <button type="button" onclick="window.selectWorkout('${x.id}')" class="shrink-0 px-3 py-2 rounded-xl border text-xs font-bold ${x.id === w.id ? 'border-jw-neon bg-jw-card text-jw-neon' : 'border-jw-border bg-jw-card/60 text-jw-muted'}">${x.dayShort}</button>
       `).join('');
 
@@ -730,7 +774,8 @@
 
     document.getElementById('btn-finish-workout').addEventListener('click', async () => {
       if (!selectedPSE) { showToast('Escolha a PSE (1 a 10).', 'error'); return; }
-      const w = athleteData.workouts.find(x => x.id === currentWorkoutId) || athleteData.workouts[0] || DEFAULT_WORKOUTS[0];
+      const orderedWorkouts = sortWorkoutsByWeek(athleteData.workouts || []);
+      const w = orderedWorkouts.find(x => x.id === currentWorkoutId) || orderedWorkouts[0] || DEFAULT_WORKOUTS[0];
       const entry = {
         workoutTitle: w.title,
         date: new Date().toLocaleDateString('pt-BR'),
