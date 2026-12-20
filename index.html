@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="dark">
+<html lang="pt-PT" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -65,7 +65,7 @@
 
       <div class="space-y-2.5">
         <div>
-          <label for="auth-name" class="text-[11px] font-semibold text-jw-muted block mb-1">Nome e Sobrenome</label>
+          <label for="auth-name" class="text-[11px] font-semibold text-jw-muted block mb-1">Nome e Apelido</label>
           <input id="auth-name" type="text" placeholder="Ex: Camila Balardini"
             class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-jw-neon" />
         </div>
@@ -141,7 +141,7 @@
     <!-- ABA 2: CALCULADORA -->
     <section id="tab-calculadora" class="tab-panel space-y-4">
       <div class="bg-jw-card border border-jw-border rounded-2xl p-4 space-y-3">
-        <h2 class="text-sm font-bold text-white flex items-center gap-2"><i data-lucide="gauge" class="w-4 h-4 text-jw-neon"></i> Calcular Pace</h2>
+        <h2 class="text-sm font-bold text-white flex items-center gap-2"><i data-lucide="gauge" class="w-4 h-4 text-jw-neon"></i> Calcular Ritmo</h2>
         <div class="grid grid-cols-2 gap-2">
           <input id="calc-dist-value" type="number" step="0.01" value="5" class="bg-jw-bg border border-jw-border rounded-xl px-3 py-2.5 text-sm font-bold text-white" />
           <select id="calc-dist-unit" class="bg-jw-bg border border-jw-border rounded-xl px-3 py-2.5 text-sm font-bold text-white">
@@ -162,7 +162,7 @@
       </div>
     </section>
 
-    <!-- ABA 3: CRONÔMETRO -->
+    <!-- ABA 3: CRONÓMETRO -->
     <section id="tab-cronometro" class="tab-panel space-y-4">
       <div class="bg-jw-card border border-jw-border rounded-2xl p-5 flex flex-col items-center space-y-4">
         <div class="w-full flex items-center justify-between">
@@ -190,24 +190,66 @@
 
     <!-- ABA 5: TREINADOR -->
     <section id="tab-treinador" class="tab-panel space-y-4">
+      <!-- ATLETA & CADASTRO -->
       <div class="bg-jw-card border border-jw-border rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between">
           <h2 class="text-sm font-black text-white">Painel do Treinador</h2>
           <button onclick="coachLogout()" class="text-xs font-bold text-jw-muted hover:text-red-400">Bloquear</button>
         </div>
+
         <div>
           <label for="coach-athlete-select" class="text-[11px] font-semibold text-jw-muted block mb-1">Atleta selecionado</label>
           <select id="coach-athlete-select" onchange="coachSelectAthlete(this.value)"
             class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2.5 text-sm font-bold text-white"></select>
         </div>
-        <div class="grid grid-cols-2 gap-2">
-          <input id="cf-day" type="text" placeholder="DIA (EX: QUA)" maxlength="4" class="bg-jw-bg border border-jw-border rounded-xl px-3 py-2 text-xs font-bold uppercase" />
-          <input id="cf-title" type="text" placeholder="Título do treino" class="bg-jw-bg border border-jw-border rounded-xl px-3 py-2 text-xs font-bold" />
-        </div>
-        <input id="cf-subtitle" type="text" placeholder="Foco (Ex: Intervalado)" class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2 text-xs" />
-        <input id="cf-b2" type="text" placeholder="Bloco principal (Ex: 7 x 200m @ 03:30/km)" class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2 text-xs" />
-        <button onclick="saveCoachWorkout()" class="w-full bg-jw-neon text-black font-black uppercase text-xs py-3 rounded-xl">Salvar no Firestore do Atleta</button>
+
+        <details class="bg-jw-bg border border-jw-border rounded-xl p-3">
+          <summary class="text-xs font-bold text-jw-neon cursor-pointer">+ Cadastrar novo atleta antes do 1.º login</summary>
+          <div class="mt-3 space-y-2">
+            <input id="new-ath-name" type="text" placeholder="Nome e Apelido" class="w-full bg-jw-card border border-jw-border rounded-xl px-3 py-2 text-xs text-white" />
+            <input id="new-ath-dob" type="date" class="w-full bg-jw-card border border-jw-border rounded-xl px-3 py-2 text-xs text-white" />
+            <button onclick="createCoachAthlete()" class="w-full bg-white text-black font-black uppercase text-[11px] py-2.5 rounded-xl">Criar ficha no Firestore</button>
+          </div>
+        </details>
       </div>
+
+      <!-- EDITOR SEMANAL DO ATLETA -->
+      <div class="bg-jw-card border border-jw-border rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-xs font-black uppercase tracking-wider text-jw-neon">Dias da Semana do Atleta</h3>
+          <button onclick="addCoachDay()" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-jw-bg border border-jw-border text-white hover:border-jw-neon">+ Dia</button>
+        </div>
+        <div id="coach-day-pills" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <input id="cf-day" type="text" placeholder="DIA (SEG)" maxlength="4" class="bg-jw-bg border border-jw-border rounded-xl px-3 py-2 text-xs font-bold uppercase" />
+          <input id="cf-time" type="text" placeholder="Tempo (~55 min)" class="bg-jw-bg border border-jw-border rounded-xl px-3 py-2 text-xs" />
+          <input id="cf-dist" type="text" placeholder="Dist (7.5 km)" class="bg-jw-bg border border-jw-border rounded-xl px-3 py-2 text-xs" />
+        </div>
+        <input id="cf-title" type="text" placeholder="Título do treino" class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2 text-xs font-bold" />
+        <input id="cf-subtitle" type="text" placeholder="Foco (Ex: Intervalado de Velocidade)" class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2 text-xs" />
+
+        <div id="coach-blocks-editor" class="space-y-2"></div>
+
+        <div class="flex gap-2">
+          <button onclick="addCoachBlock()" class="flex-1 bg-jw-bg border border-jw-border text-white font-bold uppercase text-[11px] py-2.5 rounded-xl">+ Bloco</button>
+          <button onclick="removeCoachDay()" class="px-3 bg-jw-bg border border-jw-border text-red-400 font-bold uppercase text-[11px] py-2.5 rounded-xl">Remover Dia</button>
+        </div>
+
+        <button onclick="saveCoachWorkout()" class="w-full bg-jw-neon text-black font-black uppercase text-xs py-3 rounded-xl">Salvar Dia no Firestore do Atleta</button>
+      </div>
+
+      <!-- ENVIO EM LOTE PARA VÁRIOS ATLETAS -->
+      <div class="bg-jw-card border border-jw-border rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-black uppercase tracking-wider text-white">Enviar Dia Atual para Vários Atletas</h3>
+          <button onclick="toggleBulkAll(true)" class="text-[11px] font-bold text-jw-neon">Marcar todos</button>
+        </div>
+        <div id="coach-bulk-list" class="space-y-1.5 max-h-40 overflow-y-auto"></div>
+        <button onclick="sendWorkoutToSelectedAthletes()" class="w-full bg-white text-black font-black uppercase text-xs py-3 rounded-xl">Aplicar Treino aos Selecionados</button>
+      </div>
+
+      <!-- FEEDBACKS DO ATLETA -->
       <div id="coach-feedback-list" class="space-y-2"></div>
     </section>
   </main>
@@ -242,11 +284,11 @@
     const DEFAULT_WORKOUTS = [
       {
         id: 'quarta', dayShort: 'QUA', title: 'Treino Quarta-feira!', subtitle: 'Intervalado de Velocidade',
-        estimatedTime: '~55 min', estimatedDist: '7.5 km', tag: 'DESTAQUE', tagColor: 'bg-jw-neon text-black',
+        estimatedTime: '~55 min', estimatedDist: '7.5 km', tag: 'DESTAQUE',
         blocks: [
-          { id: 'q-b1', type: 'simple', phase: 'Aquecimento', title: '20 min Corrida Leve', pace: '06:00 a 06:10 /km', zone: 'Z1 / Z2', icon: 'footprints' },
-          { id: 'q-b2', type: 'intervals', phase: 'Principal', title: '7 x 200 metros', pace: '03:25 a 03:35 /km', rest: '1:30 parado', reps: 7, repLabel: 'Tiro', icon: 'zap', timerPreset: { sets: 7, work: 42, rest: 90 } },
-          { id: 'q-b3', type: 'simple', phase: 'Desaquecimento', title: '20 min Trote Regenerativo', pace: '06:00 a 06:15 /km', zone: 'Z1', icon: 'wind' }
+          { id: 'q-b1', phase: 'Aquecimento', title: '20 min Corrida Leve', pace: '06:00 a 06:10 /km', zone: 'Z1 / Z2', rest: '', reps: 1 },
+          { id: 'q-b2', phase: 'Principal', title: '7 x 200 metros', pace: '03:25 a 03:35 /km', zone: 'Z5', rest: '1:30 parado', reps: 7 },
+          { id: 'q-b3', phase: 'Desaquecimento', title: '20 min Trote Regenerativo', pace: '06:00 a 06:15 /km', zone: 'Z1', rest: '', reps: 1 }
         ]
       }
     ];
@@ -254,7 +296,11 @@
     const SESSION_KEY = 'jw_athlete_session_v1';
     let currentAthleteId = null;
     let coachTargetId = null;
-    let athleteData = { name: '', dob: '', workouts: DEFAULT_WORKOUTS, progress: {}, history: [] };
+    let coachRoster = [];
+    let coachWorkouts = structuredClone(DEFAULT_WORKOUTS);
+    let coachDayIndex = 0;
+
+    let athleteData = { name: '', dob: '', workouts: structuredClone(DEFAULT_WORKOUTS), progress: {}, history: [] };
     let currentWorkoutId = 'quarta';
     let selectedPSE = null;
     let coachUnlocked = false;
@@ -291,17 +337,17 @@
       const ref = doc(db, 'athletes', id);
       const snap = await getDoc(ref);
       if (snap.exists()) {
-        athleteData = { workouts: DEFAULT_WORKOUTS, progress: {}, history: [], ...snap.data() };
+        athleteData = { workouts: structuredClone(DEFAULT_WORKOUTS), progress: {}, history: [], ...snap.data() };
       } else {
-        athleteData = { name, dob, workouts: DEFAULT_WORKOUTS, progress: {}, history: [], updatedAt: serverTimestamp() };
+        athleteData = { name, dob, workouts: structuredClone(DEFAULT_WORKOUTS), progress: {}, history: [], updatedAt: serverTimestamp() };
         await setDoc(ref, athleteData);
       }
       currentWorkoutId = athleteData.workouts[0]?.id || 'quarta';
-      document.getElementById('athlete-badge').textContent = `${athleteData.name} • ${athleteData.dob}`;
+      document.getElementById('athlete-badge').textContent = `${athleteData.name || id} • ${athleteData.dob || ''}`;
       renderAll();
     }
 
-    async function persistAthlete(targetId = currentAthleteId, payload = athleteData) {
+    async function persistAthlete(targetId = currentAthleteId, payload = {}) {
       if (!targetId) return;
       await setDoc(doc(db, 'athletes', targetId), { ...payload, updatedAt: serverTimestamp() }, { merge: true });
     }
@@ -327,59 +373,229 @@
 
     async function loadCoachRoster() {
       const snap = await getDocs(collection(db, 'athletes'));
+      coachRoster = [];
+      snap.forEach(d => coachRoster.push({ id: d.id, ...d.data() }));
+
       const select = document.getElementById('coach-athlete-select');
-      const items = [];
-      snap.forEach(d => items.push({ id: d.id, ...d.data() }));
-      coachTargetId = coachTargetId || currentAthleteId || items[0]?.id;
-      select.innerHTML = items.map(a => `<option value="${a.id}" ${a.id === coachTargetId ? 'selected' : ''}>${a.name || a.id} (${a.dob || ''})</option>`).join('');
+      coachTargetId = coachTargetId || currentAthleteId || coachRoster[0]?.id;
+      select.innerHTML = coachRoster.map(a => `<option value="${a.id}" ${a.id === coachTargetId ? 'selected' : ''}>${a.name || a.id} (${a.dob || ''})</option>`).join('');
+
+      document.getElementById('coach-bulk-list').innerHTML = coachRoster.map(a => `
+        <label class="flex items-center gap-2 text-xs bg-jw-bg border border-jw-border rounded-lg px-2.5 py-2 cursor-pointer">
+          <input type="checkbox" class="bulk-athlete-chk accent-cyan-400" value="${a.id}" />
+          <span class="truncate">${a.name || a.id}</span>
+        </label>
+      `).join('') || '<p class="text-xs text-jw-muted">Sem atletas registados.</p>';
+
       if (coachTargetId) await window.coachSelectAthlete(coachTargetId);
     }
+
+    window.createCoachAthlete = async () => {
+      const name = document.getElementById('new-ath-name').value.trim();
+      const dob = document.getElementById('new-ath-dob').value.trim();
+      if (!name || !dob) { showToast('Informe nome e data de nascimento.', 'error'); return; }
+      const id = normalizeKey(name, dob);
+      const payload = { name, dob, workouts: structuredClone(DEFAULT_WORKOUTS), progress: {}, history: [], updatedAt: serverTimestamp() };
+      await setDoc(doc(db, 'athletes', id), payload, { merge: true });
+      document.getElementById('new-ath-name').value = '';
+      document.getElementById('new-ath-dob').value = '';
+      coachTargetId = id;
+      await loadCoachRoster();
+      showToast('Atleta criado no Firestore!');
+    };
 
     window.coachSelectAthlete = async (id) => {
       coachTargetId = id;
       const snap = await getDoc(doc(db, 'athletes', id));
       if (!snap.exists()) return;
       const d = snap.data();
-      const w = d.workouts?.[0] || DEFAULT_WORKOUTS[0];
-      document.getElementById('cf-day').value = w.dayShort || 'QUA';
+      coachWorkouts = structuredClone(d.workouts?.length ? d.workouts : DEFAULT_WORKOUTS);
+      coachDayIndex = 0;
+      renderCoachDayEditor();
+
+      const fb = document.getElementById('coach-feedback-list');
+      fb.innerHTML = (d.history || []).slice(0, 6).map(h => `
+        <div class="bg-jw-card border border-jw-border rounded-xl p-3 text-xs">
+          <strong class="text-white">${h.workoutTitle}</strong> • PSE ${h.pse}/10 • ${h.distance}
+          <p class="text-jw-muted mt-1">${h.date} • ${h.duration}</p>
+          <p class="text-slate-300 mt-1">${h.notes}</p>
+        </div>
+      `).join('') || '<p class="text-xs text-jw-muted">Sem feedbacks ainda.</p>';
+    };
+
+    function syncFormToCoachWorkouts() {
+      const w = coachWorkouts[coachDayIndex];
+      if (!w) return;
+      w.dayShort = (document.getElementById('cf-day').value || 'TRE').toUpperCase().trim();
+      w.id = `${w.dayShort.toLowerCase()}_${coachDayIndex}`;
+      w.estimatedTime = document.getElementById('cf-time').value.trim() || '~50 min';
+      w.estimatedDist = document.getElementById('cf-dist').value.trim() || '6.0 km';
+      w.title = document.getElementById('cf-title').value.trim() || 'Treino do Dia';
+      w.subtitle = document.getElementById('cf-subtitle').value.trim() || 'Sessão Individual';
+
+      const cards = [...document.querySelectorAll('.coach-block-card')];
+      w.blocks = cards.map((card, i) => ({
+        id: w.blocks?.[i]?.id || `${w.id}-b${i + 1}`,
+        phase: card.querySelector('.cb-phase').value.trim() || 'Bloco',
+        title: card.querySelector('.cb-title').value.trim() || 'Atividade',
+        pace: card.querySelector('.cb-pace').value.trim() || '',
+        zone: card.querySelector('.cb-zone').value.trim() || '',
+        rest: card.querySelector('.cb-rest').value.trim() || '',
+        reps: parseInt(card.querySelector('.cb-reps').value, 10) || 1
+      }));
+    }
+
+    function renderCoachDayEditor() {
+      const pills = document.getElementById('coach-day-pills');
+      pills.innerHTML = coachWorkouts.map((w, idx) => `
+        <button type="button" onclick="window.switchCoachDay(${idx})"
+          class="shrink-0 px-3 py-1.5 rounded-xl border text-xs font-bold ${idx === coachDayIndex ? 'border-jw-neon bg-jw-bg text-jw-neon' : 'border-jw-border bg-jw-bg/50 text-jw-muted'}">
+          ${w.dayShort || `DIA ${idx + 1}`}
+        </button>
+      `).join('');
+
+      const w = coachWorkouts[coachDayIndex] || DEFAULT_WORKOUTS[0];
+      document.getElementById('cf-day').value = w.dayShort || '';
+      document.getElementById('cf-time').value = w.estimatedTime || '';
+      document.getElementById('cf-dist').value = w.estimatedDist || '';
       document.getElementById('cf-title').value = w.title || '';
       document.getElementById('cf-subtitle').value = w.subtitle || '';
-      document.getElementById('cf-b2').value = w.blocks?.[1]?.title || '';
-      const fb = document.getElementById('coach-feedback-list');
-      fb.innerHTML = (d.history || []).slice(0, 5).map(h => `<div class="bg-jw-card border border-jw-border rounded-xl p-3 text-xs"><strong class="text-white">${h.workoutTitle}</strong> • PSE ${h.pse}/10 • ${h.distance}<p class="text-jw-muted mt-1">${h.notes}</p></div>`).join('') || '<p class="text-xs text-jw-muted">Sem feedbacks ainda.</p>';
+
+      document.getElementById('coach-blocks-editor').innerHTML = (w.blocks || []).map((b, i) => `
+        <div class="coach-block-card bg-jw-bg border border-jw-border rounded-xl p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold text-jw-muted uppercase">Bloco ${i + 1}</span>
+            <button type="button" onclick="window.removeCoachBlock(${i})" class="text-[10px] text-red-400 font-bold">Remover</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <input class="cb-phase bg-jw-card border border-jw-border rounded-lg px-2.5 py-1.5 text-xs" placeholder="Fase (Aquecimento)" value="${b.phase || ''}" />
+            <input class="cb-title bg-jw-card border border-jw-border rounded-lg px-2.5 py-1.5 text-xs" placeholder="Descrição" value="${b.title || ''}" />
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <input class="cb-pace bg-jw-card border border-jw-border rounded-lg px-2.5 py-1.5 text-xs" placeholder="Ritmo" value="${b.pace || ''}" />
+            <input class="cb-zone bg-jw-card border border-jw-border rounded-lg px-2.5 py-1.5 text-xs" placeholder="Zona" value="${b.zone || ''}" />
+            <input class="cb-reps bg-jw-card border border-jw-border rounded-lg px-2.5 py-1.5 text-xs" type="number" min="1" placeholder="Séries" value="${b.reps || 1}" />
+          </div>
+          <input class="cb-rest w-full bg-jw-card border border-jw-border rounded-lg px-2.5 py-1.5 text-xs" placeholder="Pausa (Ex: 1:30 parado)" value="${b.rest || ''}" />
+        </div>
+      `).join('');
+    }
+
+    window.switchCoachDay = (idx) => {
+      syncFormToCoachWorkouts();
+      coachDayIndex = idx;
+      renderCoachDayEditor();
+    };
+
+    window.addCoachDay = () => {
+      syncFormToCoachWorkouts();
+      coachWorkouts.push({
+        id: `dia_${coachWorkouts.length + 1}`,
+        dayShort: 'SEX',
+        title: 'Novo Treino',
+        subtitle: 'Rodagem Contínua',
+        estimatedTime: '~45 min',
+        estimatedDist: '7.0 km',
+        blocks: [{ id: `b_${Date.now()}`, phase: 'Principal', title: '45 min Corrida Leve', pace: '05:30 /km', zone: 'Z2', rest: '', reps: 1 }]
+      });
+      coachDayIndex = coachWorkouts.length - 1;
+      renderCoachDayEditor();
+    };
+
+    window.removeCoachDay = () => {
+      if (coachWorkouts.length <= 1) { showToast('Mantenha ao menos 1 dia.', 'error'); return; }
+      coachWorkouts.splice(coachDayIndex, 1);
+      coachDayIndex = Math.max(0, coachDayIndex - 1);
+      renderCoachDayEditor();
+    };
+
+    window.addCoachBlock = () => {
+      syncFormToCoachWorkouts();
+      coachWorkouts[coachDayIndex].blocks.push({ id: `b_${Date.now()}`, phase: 'Extra', title: 'Educativos / Mobilidade', pace: '', zone: '', rest: '', reps: 1 });
+      renderCoachDayEditor();
+    };
+
+    window.removeCoachBlock = (idx) => {
+      syncFormToCoachWorkouts();
+      if (coachWorkouts[coachDayIndex].blocks.length <= 1) return;
+      coachWorkouts[coachDayIndex].blocks.splice(idx, 1);
+      renderCoachDayEditor();
     };
 
     window.saveCoachWorkout = async () => {
       if (!coachTargetId) return;
-      const snap = await getDoc(doc(db, 'athletes', coachTargetId));
-      const d = snap.exists() ? snap.data() : { workouts: DEFAULT_WORKOUTS };
-      const updated = [{
-        ...(d.workouts?.[0] || DEFAULT_WORKOUTS[0]),
-        dayShort: (document.getElementById('cf-day').value || 'QUA').toUpperCase(),
-        title: document.getElementById('cf-title').value || 'Treino Atualizado',
-        subtitle: document.getElementById('cf-subtitle').value || 'Sessão Individual',
-        blocks: [
-          DEFAULT_WORKOUTS[0].blocks[0],
-          { ...DEFAULT_WORKOUTS[0].blocks[1], title: document.getElementById('cf-b2').value || 'Bloco Principal' },
-          DEFAULT_WORKOUTS[0].blocks[2]
-        ]
-      }];
-      await persistAthlete(coachTargetId, { workouts: updated });
-      if (coachTargetId === currentAthleteId) { athleteData.workouts = updated; renderAll(); }
-      showToast('Treino salvo no Firestore!');
+      syncFormToCoachWorkouts();
+      await persistAthlete(coachTargetId, { workouts: coachWorkouts });
+      if (coachTargetId === currentAthleteId) {
+        athleteData.workouts = structuredClone(coachWorkouts);
+        currentWorkoutId = athleteData.workouts[coachDayIndex]?.id || athleteData.workouts[0].id;
+        renderAll();
+      }
+      showToast('Semana salva no Firestore do atleta!');
+    };
+
+    window.toggleBulkAll = (checked) => {
+      document.querySelectorAll('.bulk-athlete-chk').forEach(c => { c.checked = checked; });
+    };
+
+    window.sendWorkoutToSelectedAthletes = async () => {
+      syncFormToCoachWorkouts();
+      const currentDayWorkout = structuredClone(coachWorkouts[coachDayIndex]);
+      const targets = [...document.querySelectorAll('.bulk-athlete-chk:checked')].map(c => c.value);
+      if (!targets.length) { showToast('Selecione ao menos 1 atleta.', 'error'); return; }
+
+      for (const targetId of targets) {
+        const snap = await getDoc(doc(db, 'athletes', targetId));
+        const existing = snap.exists() ? (snap.data().workouts || []) : [];
+        const idx = existing.findIndex(w => w.dayShort === currentDayWorkout.dayShort);
+        const nextWorkouts = existing.length ? [...existing] : structuredClone(DEFAULT_WORKOUTS);
+        if (idx >= 0) nextWorkouts[idx] = currentDayWorkout;
+        else nextWorkouts.push(currentDayWorkout);
+        await persistAthlete(targetId, { workouts: nextWorkouts });
+        if (targetId === currentAthleteId) { athleteData.workouts = nextWorkouts; renderAll(); }
+      }
+      showToast(`Treino enviado para ${targets.length} atleta(s)!`);
     };
 
     function renderAll() {
       const w = athleteData.workouts.find(x => x.id === currentWorkoutId) || athleteData.workouts[0];
-      document.getElementById('workout-selector').innerHTML = athleteData.workouts.map(x => `<button onclick="window.selectWorkout('${x.id}')" class="shrink-0 px-3 py-2 rounded-xl border text-xs font-bold ${x.id === w.id ? 'border-jw-neon bg-jw-card text-jw-neon' : 'border-jw-border bg-jw-card/60 text-jw-muted'}">${x.dayShort}</button>`).join('');
-      document.getElementById('workout-header-card').innerHTML = `<h1 class="text-lg font-black">${w.title}</h1><p class="text-xs text-jw-muted">${w.subtitle}</p>`;
-      document.getElementById('workout-blocks').innerHTML = w.blocks.map(b => {
+      document.getElementById('workout-selector').innerHTML = athleteData.workouts.map(x => `
+        <button onclick="window.selectWorkout('${x.id}')" class="shrink-0 px-3 py-2 rounded-xl border text-xs font-bold ${x.id === w.id ? 'border-jw-neon bg-jw-card text-jw-neon' : 'border-jw-border bg-jw-card/60 text-jw-muted'}">${x.dayShort}</button>
+      `).join('');
+
+      document.getElementById('workout-header-card').innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <h1 class="text-lg font-black">${w.title}</h1>
+          <span class="text-[11px] font-bold text-jw-neon">${w.estimatedTime || ''}</span>
+        </div>
+        <p class="text-xs text-jw-muted mt-0.5">${w.subtitle || ''} ${w.estimatedDist ? `• ${w.estimatedDist}` : ''}</p>
+      `;
+
+      document.getElementById('workout-blocks').innerHTML = (w.blocks || []).map(b => {
         const done = !!athleteData.progress?.[b.id];
-        return `<div class="bg-jw-card border border-jw-border rounded-2xl p-4 flex items-center justify-between gap-3"><div><span class="text-[10px] text-jw-muted uppercase font-bold">${b.phase}</span><h3 class="text-sm font-bold">${b.title}</h3></div><button onclick="window.toggleBlock('${b.id}')" class="w-7 h-7 rounded-lg border font-black ${done ? 'bg-jw-neon text-black border-jw-neon' : 'border-jw-border'}">✓</button></div>`;
+        const meta = [b.pace, b.zone, b.rest, b.reps > 1 ? `${b.reps}x` : ''].filter(Boolean).join(' • ');
+        return `
+          <div class="bg-jw-card border border-jw-border rounded-2xl p-4 flex items-center justify-between gap-3">
+            <div>
+              <span class="text-[10px] text-jw-muted uppercase font-bold">${b.phase}</span>
+              <h3 class="text-sm font-bold">${b.title}</h3>
+              ${meta ? `<p class="text-[11px] text-jw-cyan mt-0.5">${meta}</p>` : ''}
+            </div>
+            <button onclick="window.toggleBlock('${b.id}')" class="w-7 h-7 rounded-lg border font-black shrink-0 ${done ? 'bg-jw-neon text-black border-jw-neon' : 'border-jw-border'}">✓</button>
+          </div>
+        `;
       }).join('');
-      const doneCount = w.blocks.filter(b => !!athleteData.progress?.[b.id]).length;
-      document.getElementById('week-progress-label').textContent = `${doneCount}/${w.blocks.length} concluídos`;
-      document.getElementById('history-list').innerHTML = (athleteData.history || []).map(h => `<div class="bg-jw-card border border-jw-border rounded-2xl p-4 text-xs"><div class="flex justify-between"><strong class="text-white">${h.workoutTitle}</strong><span class="text-jw-neon font-bold">PSE ${h.pse}/10</span></div><p class="text-jw-muted mt-1">${h.date} • ${h.distance} • ${h.duration}</p><p class="mt-1.5 text-slate-300">${h.notes}</p></div>`).join('') || '<div class="bg-jw-card border border-jw-border rounded-2xl p-6 text-center text-xs text-jw-muted">Nenhum treino finalizado ainda.</div>';
+
+      const doneCount = (w.blocks || []).filter(b => !!athleteData.progress?.[b.id]).length;
+      document.getElementById('week-progress-label').textContent = `${doneCount}/${(w.blocks || []).length} concluídos`;
+
+      document.getElementById('history-list').innerHTML = (athleteData.history || []).map(h => `
+        <div class="bg-jw-card border border-jw-border rounded-2xl p-4 text-xs">
+          <div class="flex justify-between"><strong class="text-white">${h.workoutTitle}</strong><span class="text-jw-neon font-bold">PSE ${h.pse}/10</span></div>
+          <p class="text-jw-muted mt-1">${h.date} • ${h.distance} • ${h.duration}</p>
+          <p class="mt-1.5 text-slate-300">${h.notes}</p>
+        </div>
+      `).join('') || '<div class="bg-jw-card border border-jw-border rounded-2xl p-6 text-center text-xs text-jw-muted">Nenhum treino finalizado ainda.</div>';
       refreshIcons();
     }
 
@@ -398,7 +614,7 @@
       const w = athleteData.workouts.find(x => x.id === currentWorkoutId) || athleteData.workouts[0];
       const entry = {
         workoutTitle: w.title,
-        date: new Date().toLocaleDateString('pt-BR'),
+        date: new Date().toLocaleDateString('pt-PT'),
         pse: selectedPSE,
         distance: document.getElementById('fb-distance').value.trim() ? `${document.getElementById('fb-distance').value.trim()} km` : '—',
         duration: document.getElementById('fb-duration').value.trim() || '—',
