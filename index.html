@@ -6,13 +6,10 @@
   <meta name="theme-color" content="#0B0D10" />
   <title>JW RUNNERS</title>
 
-  <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet" />
-  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <script>
@@ -40,64 +37,70 @@
 
   <style>
     * { -webkit-tap-highlight-color: transparent; }
-    body {
-      background-color: #0B0D10;
-      color: #F4F6F9;
-      font-family: 'Inter', sans-serif;
-      overscroll-behavior-y: none;
-    }
-    ::-webkit-scrollbar { width: 4px; height: 4px; }
-    ::-webkit-scrollbar-track { background: #0B0D10; }
-    ::-webkit-scrollbar-thumb { background: #2A3240; border-radius: 9999px; }
+    body { background-color: #0B0D10; color: #F4F6F9; font-family: 'Inter', sans-serif; overscroll-behavior-y: none; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .pb-safe { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 5rem); }
     .tab-panel { display: none; animation: fadeSlide 0.22s ease-out; }
     .tab-panel.active { display: block; }
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
     .glow-neon { box-shadow: 0 0 20px rgba(0, 229, 255, 0.24); }
-    .timer-ring-progress {
-      transition: stroke-dashoffset 0.25s linear, stroke 0.25s ease;
-      transform: rotate(-90deg);
-      transform-origin: 50% 50%;
-    }
+    .timer-ring-progress { transition: stroke-dashoffset 0.25s linear, stroke 0.25s ease; transform: rotate(-90deg); transform-origin: 50% 50%; }
   </style>
 </head>
 <body class="min-h-screen bg-jw-bg text-white flex flex-col">
 
-  <!-- TOAST CONTAINER -->
   <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-[92%] max-w-sm pointer-events-none"></div>
+
+  <!-- MODAL DE ACESSO DO ATLETA -->
+  <div id="auth-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-jw-card border border-jw-border rounded-2xl p-5 space-y-4">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-white text-black flex items-center justify-center font-black italic">JW</div>
+        <div>
+          <h1 class="text-base font-black italic">JW RUNNERS</h1>
+          <p class="text-[11px] text-jw-muted">Acesso individual por atleta</p>
+        </div>
+      </div>
+
+      <div class="space-y-2.5">
+        <div>
+          <label for="auth-name" class="text-[11px] font-semibold text-jw-muted block mb-1">Nome e Sobrenome</label>
+          <input id="auth-name" type="text" placeholder="Ex: Camila Balardini"
+            class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-jw-neon" />
+        </div>
+        <div>
+          <label for="auth-dob" class="text-[11px] font-semibold text-jw-muted block mb-1">Data de Nascimento</label>
+          <input id="auth-dob" type="date"
+            class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-jw-neon" />
+        </div>
+      </div>
+
+      <button onclick="loginAthlete()"
+        class="w-full bg-jw-neon hover:bg-jw-neonDark text-black font-black uppercase tracking-wider text-xs py-3.5 rounded-xl transition glow-neon">
+        Entrar no Meu Plano
+      </button>
+    </div>
+  </div>
 
   <!-- HEADER -->
   <header class="sticky top-0 z-30 bg-jw-bg/90 backdrop-blur-md border-b border-jw-border">
-    <div class="max-w-lg mx-auto px-4 py-3.5 flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-white text-black flex items-center justify-center font-black italic tracking-tighter text-base shadow-sm">
-          JW
-        </div>
-        <div class="leading-none">
-          <div class="flex items-baseline gap-1.5">
-            <span class="text-white font-black italic tracking-tight text-base">JW RUNNERS</span>
-          </div>
+    <div class="max-w-lg mx-auto px-4 py-3.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-white text-black flex items-center justify-center font-black italic tracking-tighter text-base shrink-0">JW</div>
+        <div class="min-w-0">
+          <span class="text-white font-black italic tracking-tight text-base block leading-none">JW RUNNERS</span>
+          <span id="athlete-badge" class="text-[10px] text-jw-neon font-semibold truncate block mt-0.5">A aguardar acesso</span>
         </div>
       </div>
 
-      <div class="text-right">
-        <p class="text-[11px] text-jw-muted leading-tight">Bem-vindo, Atleta</p>
-        <p class="text-xs font-bold text-white flex items-center justify-end gap-1">
-          <span class="w-2 h-2 rounded-full bg-jw-neon animate-pulse"></span>
-          Semana Ativa
-        </p>
-      </div>
+      <button onclick="openAuthModal()" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-jw-card border border-jw-border text-jw-muted hover:text-white shrink-0">
+        Trocar atleta
+      </button>
     </div>
   </header>
 
-  <!-- CONTEÚDO PRINCIPAL -->
   <main class="flex-1 w-full max-w-lg mx-auto px-4 pt-4 pb-safe">
-
     <!-- ABA 1: TREINOS -->
     <section id="tab-treinos" class="tab-panel active space-y-4">
       <div>
@@ -108,1046 +111,338 @@
         <div id="workout-selector" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
       </div>
 
-      <div id="workout-header-card" class="bg-jw-card border border-jw-border rounded-2xl p-4 relative overflow-hidden"></div>
+      <div id="workout-header-card" class="bg-jw-card border border-jw-border rounded-2xl p-4"></div>
       <div id="workout-blocks" class="space-y-3"></div>
 
-      <!-- Feedback Pós-Treino -->
-      <div class="bg-jw-card border border-jw-border rounded-2xl p-4 space-y-4 mt-2">
+      <div class="bg-jw-card border border-jw-border rounded-2xl p-4 space-y-4">
         <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <div class="w-8 h-8 rounded-lg bg-jw-neon/10 text-jw-neon flex items-center justify-center">
-              <i data-lucide="clipboard-check" class="w-4 h-4"></i>
-            </div>
-            <div>
-              <h3 class="text-sm font-bold text-white">Feedback Pós-Treino</h3>
-              <p class="text-[11px] text-jw-muted">Envie como foi a sessão para o treinador</p>
-            </div>
+          <div>
+            <h3 class="text-sm font-bold text-white">Feedback Pós-Treino</h3>
+            <p class="text-[11px] text-jw-muted">Sincronizado com o treinador</p>
           </div>
           <span id="pse-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-jw-border text-jw-muted">PSE: —</span>
         </div>
-
-        <div>
-          <label class="text-[11px] font-semibold uppercase tracking-wider text-jw-muted block mb-2">
-            Percepção de Esforço (1 = Muito Leve • 10 = Máximo)
-          </label>
-          <div id="pse-grid" class="grid grid-cols-5 gap-1.5"></div>
-        </div>
-
+        <div id="pse-grid" class="grid grid-cols-5 gap-1.5"></div>
         <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label for="fb-distance" class="text-[11px] font-semibold text-jw-muted block mb-1">Distância Realizada (km)</label>
-            <input id="fb-distance" type="number" step="0.01" inputmode="decimal" placeholder="Ex: 7.50"
-              class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2.5 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-jw-neon transition" />
-          </div>
-          <div>
-            <label for="fb-duration" class="text-[11px] font-semibold text-jw-muted block mb-1">Tempo Total</label>
-            <input id="fb-duration" type="text" placeholder="Ex: 00:52:30"
-              class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2.5 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-jw-neon transition" />
-          </div>
+          <input id="fb-distance" type="number" step="0.01" inputmode="decimal" placeholder="Distância (km)"
+            class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-jw-neon" />
+          <input id="fb-duration" type="text" placeholder="Tempo (Ex: 00:52:30)"
+            class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-jw-neon" />
         </div>
-
-        <div>
-          <label for="fb-notes" class="text-[11px] font-semibold text-jw-muted block mb-1">Observações para o Treinador</label>
-          <textarea id="fb-notes" rows="2" placeholder="Ex: Senti o ritmo forte no 5º tiro, mas fechei bem..."
-            class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2.5 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-jw-neon transition resize-none"></textarea>
-        </div>
-
+        <textarea id="fb-notes" rows="2" placeholder="Observações para o treinador..."
+          class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-jw-neon resize-none"></textarea>
         <button id="btn-finish-workout"
-          class="w-full bg-jw-neon hover:bg-jw-neonDark text-black font-black uppercase tracking-wider text-sm py-3.5 rounded-xl flex items-center justify-center gap-2 transition active:scale-[0.98] glow-neon">
-          <i data-lucide="check-circle-2" class="w-5 h-5"></i>
-          Finalizar Treino
+          class="w-full bg-jw-neon hover:bg-jw-neonDark text-black font-black uppercase tracking-wider text-sm py-3.5 rounded-xl flex items-center justify-center gap-2 glow-neon">
+          <i data-lucide="check-circle-2" class="w-5 h-5"></i> Finalizar Treino
         </button>
       </div>
     </section>
 
     <!-- ABA 2: CALCULADORA -->
     <section id="tab-calculadora" class="tab-panel space-y-4">
-      <div class="bg-jw-card border border-jw-border rounded-2xl p-1.5 grid grid-cols-2 gap-1.5">
-        <button id="calc-mode-pace" onclick="setCalcMode('pace')"
-          class="py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition bg-jw-neon text-black">
-          Calcular Pace
-        </button>
-        <button id="calc-mode-time" onclick="setCalcMode('time')"
-          class="py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition text-jw-muted hover:text-white">
-          Projetar Tempo
-        </button>
-      </div>
-
-      <div id="calc-panel-pace" class="bg-jw-card border border-jw-border rounded-2xl p-4 space-y-4">
-        <div>
-          <h2 class="text-sm font-bold text-white flex items-center gap-2">
-            <i data-lucide="gauge" class="w-4 h-4 text-jw-neon"></i>
-            Qual foi (ou será) o meu Pace?
-          </h2>
-          <p class="text-xs text-jw-muted mt-0.5">Informe distância e tempo total para descobrir o ritmo.</p>
-        </div>
-
-        <div>
-          <label class="text-[11px] font-semibold text-jw-muted block mb-1.5">Atalhos rápidos</label>
-          <div class="flex flex-wrap gap-1.5">
-            <button onclick="setQuickDistance(0.2, 'm')" class="px-2.5 py-1.5 rounded-lg bg-jw-bg border border-jw-border hover:border-jw-neon text-[11px] font-semibold transition">200m</button>
-            <button onclick="setQuickDistance(0.4, 'm')" class="px-2.5 py-1.5 rounded-lg bg-jw-bg border border-jw-border hover:border-jw-neon text-[11px] font-semibold transition">400m</button>
-            <button onclick="setQuickDistance(1, 'km')" class="px-2.5 py-1.5 rounded-lg bg-jw-bg border border-jw-border hover:border-jw-neon text-[11px] font-semibold transition">1km</button>
-            <button onclick="setQuickDistance(5, 'km')" class="px-2.5 py-1.5 rounded-lg bg-jw-bg border border-jw-border hover:border-jw-neon text-[11px] font-semibold transition">5km</button>
-            <button onclick="setQuickDistance(10, 'km')" class="px-2.5 py-1.5 rounded-lg bg-jw-bg border border-jw-border hover:border-jw-neon text-[11px] font-semibold transition">10km</button>
-            <button onclick="setQuickDistance(21.1, 'km')" class="px-2.5 py-1.5 rounded-lg bg-jw-bg border border-jw-border hover:border-jw-neon text-[11px] font-semibold transition">21.1km</button>
-            <button onclick="setQuickDistance(42.2, 'km')" class="px-2.5 py-1.5 rounded-lg bg-jw-bg border border-jw-border hover:border-jw-neon text-[11px] font-semibold transition">42.2km</button>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-3 gap-2">
-          <div class="col-span-2">
-            <label for="calc-dist-value" class="text-[11px] font-semibold text-jw-muted block mb-1">Distância</label>
-            <input id="calc-dist-value" type="number" step="0.01" inputmode="decimal" value="5"
-              class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-jw-neon" />
-          </div>
-          <div>
-            <label for="calc-dist-unit" class="text-[11px] font-semibold text-jw-muted block mb-1">Unidade</label>
-            <select id="calc-dist-unit"
-              class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-jw-neon">
-              <option value="km" selected>km</option>
-              <option value="m">metros</option>
-            </select>
-          </div>
-        </div>
-
-        <div>
-          <label class="text-[11px] font-semibold text-jw-muted block mb-1">Tempo Total</label>
-          <div class="grid grid-cols-3 gap-2">
-            <div>
-              <input id="calc-h" type="number" min="0" inputmode="numeric" value="0"
-                class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2.5 text-sm font-bold text-white text-center focus:outline-none focus:border-jw-neon" />
-              <span class="block text-[10px] text-center text-jw-muted mt-0.5">horas</span>
-            </div>
-            <div>
-              <input id="calc-m" type="number" min="0" max="59" inputmode="numeric" value="25"
-                class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2.5 text-sm font-bold text-white text-center focus:outline-none focus:border-jw-neon" />
-              <span class="block text-[10px] text-center text-jw-muted mt-0.5">min</span>
-            </div>
-            <div>
-              <input id="calc-s" type="number" min="0" max="59" inputmode="numeric" value="0"
-                class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2.5 text-sm font-bold text-white text-center focus:outline-none focus:border-jw-neon" />
-              <span class="block text-[10px] text-center text-jw-muted mt-0.5">seg</span>
-            </div>
-          </div>
-        </div>
-
-        <button onclick="calculatePace()"
-          class="w-full bg-jw-neon hover:bg-jw-neonDark text-black font-black uppercase tracking-wider text-xs py-3 rounded-xl transition active:scale-[0.98]">
-          Calcular Pace & Velocidade
-        </button>
-
-        <div class="grid grid-cols-2 gap-3 pt-1">
-          <div class="bg-jw-bg border border-jw-border rounded-xl p-3 text-center">
-            <span class="text-[10px] uppercase font-bold tracking-wider text-jw-muted block">Pace Médio</span>
-            <span id="res-pace" class="text-2xl font-black text-jw-neon tracking-tight mt-0.5 block">05:00</span>
-            <span class="text-[10px] text-jw-muted">min / km</span>
-          </div>
-          <div class="bg-jw-bg border border-jw-border rounded-xl p-3 text-center">
-            <span class="text-[10px] uppercase font-bold tracking-wider text-jw-muted block">Velocidade</span>
-            <span id="res-speed" class="text-2xl font-black text-jw-cyan tracking-tight mt-0.5 block">12.0</span>
-            <span class="text-[10px] text-jw-muted">km / h</span>
-          </div>
-        </div>
-      </div>
-
-      <div id="calc-panel-time" class="hidden bg-jw-card border border-jw-border rounded-2xl p-4 space-y-4">
-        <div>
-          <h2 class="text-sm font-bold text-white flex items-center gap-2">
-            <i data-lucide="flag" class="w-4 h-4 text-jw-cyan"></i>
-            Projetar Tempo e Parciais
-          </h2>
-          <p class="text-xs text-jw-muted mt-0.5">Defina o pace alvo para estimar sua chegada e splits.</p>
-        </div>
-
-        <div class="grid grid-cols-3 gap-2">
-          <div>
-            <label for="proj-dist" class="text-[11px] font-semibold text-jw-muted block mb-1">Distância (km)</label>
-            <input id="proj-dist" type="number" step="0.1" inputmode="decimal" value="10"
-              class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-jw-cyan" />
-          </div>
-          <div>
-            <label for="proj-min" class="text-[11px] font-semibold text-jw-muted block mb-1">Pace (min)</label>
-            <input id="proj-min" type="number" min="2" max="15" inputmode="numeric" value="4"
-              class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-jw-cyan" />
-          </div>
-          <div>
-            <label for="proj-sec" class="text-[11px] font-semibold text-jw-muted block mb-1">Pace (seg)</label>
-            <input id="proj-sec" type="number" min="0" max="59" inputmode="numeric" value="45"
-              class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-jw-cyan" />
-          </div>
-        </div>
-
-        <button onclick="calculateProjection()"
-          class="w-full bg-jw-cyan text-black font-black uppercase tracking-wider text-xs py-3 rounded-xl transition active:scale-[0.98]">
-          Projetar Tempo de Chegada
-        </button>
-
-        <div class="bg-jw-bg border border-jw-border rounded-xl p-4 text-center">
-          <span class="text-[10px] uppercase font-bold tracking-wider text-jw-muted block">Tempo Estimado Final</span>
-          <span id="res-proj-time" class="text-3xl font-black text-jw-cyan tracking-tight mt-1 block">00:47:30</span>
-        </div>
-
-        <div id="splits-table" class="grid grid-cols-2 gap-2 text-xs"></div>
-      </div>
-
       <div class="bg-jw-card border border-jw-border rounded-2xl p-4 space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <h3 class="text-sm font-bold text-white flex items-center gap-2">
-              <i data-lucide="activity" class="w-4 h-4 text-jw-neon"></i>
-              Zonas de Treino (Z1–Z5)
-            </h3>
-            <p class="text-[11px] text-jw-muted">Baseado no seu pace de referência dos 5 km</p>
-          </div>
-          <div class="flex items-center gap-1 bg-jw-bg border border-jw-border rounded-xl px-2 py-1">
-            <input id="z-ref-min" type="number" min="2" max="12" value="5" onchange="renderZones()"
-              class="w-7 bg-transparent text-center text-sm font-bold text-jw-neon focus:outline-none" />
-            <span class="text-jw-muted font-bold">:</span>
-            <input id="z-ref-sec" type="number" min="0" max="59" value="00" onchange="renderZones()"
-              class="w-8 bg-transparent text-center text-sm font-bold text-jw-neon focus:outline-none" />
-          </div>
+        <h2 class="text-sm font-bold text-white flex items-center gap-2"><i data-lucide="gauge" class="w-4 h-4 text-jw-neon"></i> Calcular Pace</h2>
+        <div class="grid grid-cols-2 gap-2">
+          <input id="calc-dist-value" type="number" step="0.01" value="5" class="bg-jw-bg border border-jw-border rounded-xl px-3 py-2.5 text-sm font-bold text-white" />
+          <select id="calc-dist-unit" class="bg-jw-bg border border-jw-border rounded-xl px-3 py-2.5 text-sm font-bold text-white">
+            <option value="km" selected>km</option>
+            <option value="m">metros</option>
+          </select>
         </div>
-        <div id="zones-list" class="space-y-2"></div>
+        <div class="grid grid-cols-3 gap-2">
+          <input id="calc-h" type="number" min="0" value="0" class="bg-jw-bg border border-jw-border rounded-xl px-3 py-2.5 text-sm font-bold text-center text-white" />
+          <input id="calc-m" type="number" min="0" max="59" value="25" class="bg-jw-bg border border-jw-border rounded-xl px-3 py-2.5 text-sm font-bold text-center text-white" />
+          <input id="calc-s" type="number" min="0" max="59" value="0" class="bg-jw-bg border border-jw-border rounded-xl px-3 py-2.5 text-sm font-bold text-center text-white" />
+        </div>
+        <button onclick="calculatePace()" class="w-full bg-jw-neon text-black font-black uppercase text-xs py-3 rounded-xl">Calcular</button>
+        <div class="grid grid-cols-2 gap-3 text-center">
+          <div class="bg-jw-bg border border-jw-border rounded-xl p-3"><span id="res-pace" class="text-2xl font-black text-jw-neon block">05:00</span><span class="text-[10px] text-jw-muted">min / km</span></div>
+          <div class="bg-jw-bg border border-jw-border rounded-xl p-3"><span id="res-speed" class="text-2xl font-black text-jw-cyan block">12.0</span><span class="text-[10px] text-jw-muted">km / h</span></div>
+        </div>
       </div>
     </section>
 
     <!-- ABA 3: CRONÔMETRO -->
     <section id="tab-cronometro" class="tab-panel space-y-4">
-      <div class="bg-jw-card border border-jw-border rounded-2xl p-5 flex flex-col items-center space-y-5">
+      <div class="bg-jw-card border border-jw-border rounded-2xl p-5 flex flex-col items-center space-y-4">
         <div class="w-full flex items-center justify-between">
-          <span id="timer-phase-badge" class="px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-jw-border text-white">PRONTO</span>
+          <span id="timer-phase-badge" class="px-3 py-1 rounded-full text-xs font-black uppercase bg-jw-border text-white">PRONTO</span>
           <span id="timer-round-label" class="text-xs font-bold text-jw-muted">Série 1 / 7</span>
         </div>
-
-        <div class="relative w-56 h-56 flex items-center justify-center">
+        <div class="relative w-52 h-52 flex items-center justify-center">
           <svg class="w-full h-full" viewBox="0 0 220 220">
             <circle cx="110" cy="110" r="96" fill="none" stroke="#1E242E" stroke-width="12" />
-            <circle id="timer-ring" class="timer-ring-progress" cx="110" cy="110" r="96" fill="none"
-              stroke="#00E5FF" stroke-width="12" stroke-linecap="round"
-              stroke-dasharray="603.19" stroke-dashoffset="0" />
+            <circle id="timer-ring" class="timer-ring-progress" cx="110" cy="110" r="96" fill="none" stroke="#00E5FF" stroke-width="12" stroke-linecap="round" stroke-dasharray="603.19" stroke-dashoffset="0" />
           </svg>
-          <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
-            <span id="timer-display" class="text-5xl font-black tracking-tight tabular-nums text-white">00:42</span>
-            <span id="timer-subtitle" class="text-[11px] font-semibold uppercase tracking-widest text-jw-muted mt-1">200m @ 03:30/km</span>
-          </div>
+          <span id="timer-display" class="absolute text-5xl font-black tabular-nums">00:42</span>
         </div>
-
-        <div class="grid grid-cols-3 gap-2.5 w-full">
-          <button id="btn-timer-start" onclick="toggleTimer()"
-            class="col-span-2 bg-jw-neon hover:bg-jw-neonDark text-black font-black uppercase tracking-wider text-sm py-3.5 rounded-xl flex items-center justify-center gap-2 transition active:scale-[0.98] glow-neon">
-            <i data-lucide="play" class="w-5 h-5 fill-black"></i>
-            Iniciar
-          </button>
-          <button onclick="resetTimer()"
-            class="bg-jw-bg hover:bg-jw-cardHover border border-jw-border text-white font-bold uppercase tracking-wider text-xs py-3.5 rounded-xl flex items-center justify-center gap-1.5 transition active:scale-[0.98]">
-            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
-            Reset
-          </button>
-        </div>
-      </div>
-
-      <div class="bg-jw-card border border-jw-border rounded-2xl p-4 space-y-3">
-        <div class="flex items-center justify-between">
-          <h3 class="text-sm font-bold text-white flex items-center gap-2">
-            <i data-lucide="sliders-horizontal" class="w-4 h-4 text-jw-neon"></i>
-            Configurar Séries
-          </h3>
-          <button onclick="applyWedPreset()" class="text-[11px] font-bold text-jw-neon hover:underline">Preset Quarta (7x 200m)</button>
-        </div>
-
-        <div class="grid grid-cols-3 gap-2.5">
-          <div>
-            <label for="cfg-sets" class="text-[11px] font-semibold text-jw-muted block mb-1">Séries</label>
-            <input id="cfg-sets" type="number" min="1" max="30" value="7" onchange="syncTimerConfig()"
-              class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2 text-sm font-bold text-center text-white focus:outline-none focus:border-jw-neon" />
-          </div>
-          <div>
-            <label for="cfg-work" class="text-[11px] font-semibold text-jw-muted block mb-1">Tiro (seg)</label>
-            <input id="cfg-work" type="number" min="5" max="1800" value="42" onchange="syncTimerConfig()"
-              class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2 text-sm font-bold text-center text-jw-neon focus:outline-none focus:border-jw-neon" />
-          </div>
-          <div>
-            <label for="cfg-rest" class="text-[11px] font-semibold text-jw-muted block mb-1">Pausa (seg)</label>
-            <input id="cfg-rest" type="number" min="0" max="600" value="90" onchange="syncTimerConfig()"
-              class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2 text-sm font-bold text-center text-jw-cyan focus:outline-none focus:border-jw-cyan" />
-          </div>
-        </div>
-
-        <div class="flex items-center justify-between pt-1">
-          <span class="text-xs text-jw-muted">Alerta sonoro na troca de fase</span>
-          <label class="inline-flex items-center cursor-pointer">
-            <input id="cfg-sound" type="checkbox" checked class="sr-only peer" />
-            <div class="w-10 h-5 bg-jw-bg border border-jw-border rounded-full peer peer-checked:bg-jw-neon relative transition after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white peer-checked:after:bg-black after:rounded-full after:h-3.5 after:w-3.5 after:transition-all peer-checked:after:translate-x-5"></div>
-          </label>
+        <div class="grid grid-cols-3 gap-2 w-full">
+          <button id="btn-timer-start" onclick="toggleTimer()" class="col-span-2 bg-jw-neon text-black font-black uppercase text-sm py-3.5 rounded-xl">Iniciar</button>
+          <button onclick="resetTimer()" class="bg-jw-bg border border-jw-border text-white font-bold uppercase text-xs py-3.5 rounded-xl">Reset</button>
         </div>
       </div>
     </section>
 
     <!-- ABA 4: HISTÓRICO -->
     <section id="tab-historico" class="tab-panel space-y-4">
-      <div class="bg-jw-card border border-jw-border rounded-2xl p-4 flex items-center justify-between gap-3">
-        <div>
-          <h2 class="text-sm font-bold text-white">Treinos Concluídos</h2>
-          <p class="text-[11px] text-jw-muted">Salvo localmente no seu celular</p>
-        </div>
-        <div class="flex gap-2">
-          <button onclick="copyHistoryToWhatsApp()"
-            class="px-3 py-2 rounded-xl bg-jw-neon text-black text-xs font-black flex items-center gap-1.5 transition active:scale-95">
-            <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
-            WhatsApp
-          </button>
-          <button onclick="clearHistory()"
-            class="p-2 rounded-xl bg-jw-bg border border-jw-border hover:border-red-500/60 text-jw-muted hover:text-red-400 transition"
-            title="Limpar histórico">
-            <i data-lucide="trash-2" class="w-4 h-4"></i>
-          </button>
-        </div>
-      </div>
       <div id="history-list" class="space-y-3"></div>
     </section>
 
-    <!-- ABA 5: ÁREA DO TREINADOR -->
+    <!-- ABA 5: TREINADOR -->
     <section id="tab-treinador" class="tab-panel space-y-4">
-      <div class="bg-jw-card border border-jw-border rounded-2xl p-4 flex items-center justify-between">
-        <div>
-          <h2 class="text-sm font-black text-white flex items-center gap-2">
-            <i data-lucide="clipboard-edit" class="w-4 h-4 text-jw-neon"></i>
-            Painel do Treinador
-          </h2>
-          <p class="text-[11px] text-jw-muted">Crie ou edite os treinos salvos neste aparelho</p>
-        </div>
-        <button onclick="coachLogout()"
-          class="px-3 py-1.5 rounded-xl bg-jw-bg border border-jw-border text-xs font-bold text-jw-muted hover:text-red-400 transition">
-          Bloquear
-        </button>
-      </div>
-
-      <!-- Lista de Treinos Existentes -->
-      <div class="space-y-2">
-        <div class="flex items-center justify-between">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-jw-muted">Treinos Cadastrados</h3>
-          <button onclick="startNewWorkout()" class="text-xs font-bold text-jw-neon flex items-center gap-1 hover:underline">
-            <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i> Novo Treino
-          </button>
-        </div>
-        <div id="coach-workouts-list" class="space-y-2"></div>
-      </div>
-
-      <!-- Formulário de Treino -->
       <div class="bg-jw-card border border-jw-border rounded-2xl p-4 space-y-3">
-        <h3 id="coach-form-title" class="text-sm font-black text-white">Adicionar Novo Treino</h3>
-        <input type="hidden" id="cf-id" />
-
-        <div class="grid grid-cols-3 gap-2">
-          <div>
-            <label class="text-[10px] font-bold text-jw-muted uppercase block mb-1">Dia</label>
-            <input id="cf-day" type="text" placeholder="QUA" maxlength="4"
-              class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2 text-xs font-bold text-white uppercase focus:outline-none focus:border-jw-neon" />
-          </div>
-          <div class="col-span-2">
-            <label class="text-[10px] font-bold text-jw-muted uppercase block mb-1">Título</label>
-            <input id="cf-title" type="text" placeholder="Ex: Treino Quinta-feira!"
-              class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-jw-neon" />
-          </div>
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-black text-white">Painel do Treinador</h2>
+          <button onclick="coachLogout()" class="text-xs font-bold text-jw-muted hover:text-red-400">Bloquear</button>
         </div>
-
-        <div class="grid grid-cols-3 gap-2">
-          <div class="col-span-3">
-            <label class="text-[10px] font-bold text-jw-muted uppercase block mb-1">Subtítulo / Foco</label>
-            <input id="cf-subtitle" type="text" placeholder="Ex: Fartlek Aeróbico"
-              class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-jw-neon" />
-          </div>
-          <div>
-            <label class="text-[10px] font-bold text-jw-muted uppercase block mb-1">Tempo Est.</label>
-            <input id="cf-time" type="text" placeholder="~45 min"
-              class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-jw-neon" />
-          </div>
-          <div>
-            <label class="text-[10px] font-bold text-jw-muted uppercase block mb-1">Volume Est.</label>
-            <input id="cf-dist" type="text" placeholder="8.0 km"
-              class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-jw-neon" />
-          </div>
-          <div>
-            <label class="text-[10px] font-bold text-jw-muted uppercase block mb-1">Tag</label>
-            <input id="cf-tag" type="text" placeholder="TIROS"
-              class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2 text-xs font-bold text-white uppercase focus:outline-none focus:border-jw-neon" />
-          </div>
+        <div>
+          <label for="coach-athlete-select" class="text-[11px] font-semibold text-jw-muted block mb-1">Atleta selecionado</label>
+          <select id="coach-athlete-select" onchange="coachSelectAthlete(this.value)"
+            class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2.5 text-sm font-bold text-white"></select>
         </div>
-
-        <div class="pt-2 border-t border-jw-border/70 space-y-2">
-          <p class="text-[10px] font-black uppercase tracking-wider text-jw-neon">Bloco Principal (Simples ou Tiros)</p>
-          <input id="cf-b1" type="text" placeholder="Aquecimento (ex: 15 min Corrida Leve @ 06:00/km)"
-            class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-jw-neon" />
-          <input id="cf-b2" type="text" placeholder="Principal (ex: 8 x 400m @ 03:45/km)"
-            class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-jw-neon" />
-          <div class="grid grid-cols-2 gap-2">
-            <input id="cf-reps" type="number" min="0" placeholder="Qtd tiros (0 = simples)"
-              class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-jw-neon" />
-            <input id="cf-rest" type="text" placeholder="Pausa (ex: 1:00 parado)"
-              class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-jw-neon" />
-          </div>
-          <input id="cf-b3" type="text" placeholder="Desaquecimento (ex: 10 min Trote Leve)"
-            class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-jw-neon" />
+        <div class="grid grid-cols-2 gap-2">
+          <input id="cf-day" type="text" placeholder="DIA (EX: QUA)" maxlength="4" class="bg-jw-bg border border-jw-border rounded-xl px-3 py-2 text-xs font-bold uppercase" />
+          <input id="cf-title" type="text" placeholder="Título do treino" class="bg-jw-bg border border-jw-border rounded-xl px-3 py-2 text-xs font-bold" />
         </div>
-
-        <div class="flex gap-2 pt-1">
-          <button onclick="saveCoachWorkout()"
-            class="flex-1 bg-jw-neon hover:bg-jw-neonDark text-black font-black uppercase tracking-wider text-xs py-3 rounded-xl transition active:scale-[0.98]">
-            Salvar Treino
-          </button>
-          <button onclick="startNewWorkout()"
-            class="px-4 bg-jw-bg border border-jw-border text-jw-muted hover:text-white font-bold text-xs rounded-xl transition">
-            Limpar
-          </button>
-        </div>
+        <input id="cf-subtitle" type="text" placeholder="Foco (Ex: Intervalado)" class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2 text-xs" />
+        <input id="cf-b2" type="text" placeholder="Bloco principal (Ex: 7 x 200m @ 03:30/km)" class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2 text-xs" />
+        <button onclick="saveCoachWorkout()" class="w-full bg-jw-neon text-black font-black uppercase text-xs py-3 rounded-xl">Salvar no Firestore do Atleta</button>
       </div>
+      <div id="coach-feedback-list" class="space-y-2"></div>
     </section>
   </main>
 
-  <!-- NAVEGAÇÃO INFERIOR FIXA (5 abas) -->
   <nav class="fixed bottom-0 left-0 right-0 z-40 bg-jw-bg/95 backdrop-blur-lg border-t border-jw-border">
     <div class="max-w-lg mx-auto px-1 py-2 grid grid-cols-5 gap-0.5">
-      <button onclick="switchTab('treinos')" data-tab="treinos"
-        class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-jw-neon transition">
-        <i data-lucide="flame" class="w-5 h-5"></i>
-        <span class="text-[9px] font-bold mt-1">Treinos</span>
-      </button>
-      <button onclick="switchTab('calculadora')" data-tab="calculadora"
-        class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-jw-muted hover:text-white transition">
-        <i data-lucide="calculator" class="w-5 h-5"></i>
-        <span class="text-[9px] font-bold mt-1">Calc</span>
-      </button>
-      <button onclick="switchTab('cronometro')" data-tab="cronometro"
-        class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-jw-muted hover:text-white transition">
-        <i data-lucide="timer" class="w-5 h-5"></i>
-        <span class="text-[9px] font-bold mt-1">Timer</span>
-      </button>
-      <button onclick="switchTab('historico')" data-tab="historico"
-        class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-jw-muted hover:text-white transition">
-        <i data-lucide="history" class="w-5 h-5"></i>
-        <span class="text-[9px] font-bold mt-1">Histórico</span>
-      </button>
-      <button onclick="switchTab('treinador')" data-tab="treinador"
-        class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-jw-muted hover:text-white transition">
-        <i data-lucide="clipboard-edit" class="w-5 h-5"></i>
-        <span class="text-[9px] font-bold mt-1">Treinador</span>
-      </button>
+      <button onclick="switchTab('treinos')" data-tab="treinos" class="nav-btn flex flex-col items-center py-1.5 text-jw-neon"><i data-lucide="flame" class="w-5 h-5"></i><span class="text-[9px] font-bold mt-1">Treinos</span></button>
+      <button onclick="switchTab('calculadora')" data-tab="calculadora" class="nav-btn flex flex-col items-center py-1.5 text-jw-muted"><i data-lucide="calculator" class="w-5 h-5"></i><span class="text-[9px] font-bold mt-1">Calc</span></button>
+      <button onclick="switchTab('cronometro')" data-tab="cronometro" class="nav-btn flex flex-col items-center py-1.5 text-jw-muted"><i data-lucide="timer" class="w-5 h-5"></i><span class="text-[9px] font-bold mt-1">Timer</span></button>
+      <button onclick="switchTab('historico')" data-tab="historico" class="nav-btn flex flex-col items-center py-1.5 text-jw-muted"><i data-lucide="history" class="w-5 h-5"></i><span class="text-[9px] font-bold mt-1">Histórico</span></button>
+      <button onclick="switchTab('treinador')" data-tab="treinador" class="nav-btn flex flex-col items-center py-1.5 text-jw-muted"><i data-lucide="clipboard-edit" class="w-5 h-5"></i><span class="text-[9px] font-bold mt-1">Treinador</span></button>
     </div>
   </nav>
 
-  <script>
-    function refreshIcons() {
-      try {
-        if (window.lucide && typeof window.lucide.createIcons === 'function') {
-          window.lucide.createIcons();
-        }
-      } catch (e) {}
-    }
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+    import { getFirestore, doc, getDoc, setDoc, collection, getDocs, serverTimestamp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCsxZ7YszSesdWJGQoV2KCXyLmDxjLmEfE",
+      authDomain: "jw-runners.firebaseapp.com",
+      projectId: "jw-runners",
+      storageBucket: "jw-runners.firebasestorage.app",
+      messagingSenderId: "825120241434",
+      appId: "1:825120241434:web:fd4eb63da7b32364e59ea3",
+      measurementId: "G-WRCFLDDV64"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
 
     const DEFAULT_WORKOUTS = [
       {
-        id: 'quarta',
-        dayShort: 'QUA',
-        title: 'Treino Quarta-feira!',
-        subtitle: 'Intervalado de Velocidade',
-        estimatedTime: '~55 min',
-        estimatedDist: '7.5 km',
-        tag: 'DESTAQUE',
-        tagColor: 'bg-jw-neon text-black',
+        id: 'quarta', dayShort: 'QUA', title: 'Treino Quarta-feira!', subtitle: 'Intervalado de Velocidade',
+        estimatedTime: '~55 min', estimatedDist: '7.5 km', tag: 'DESTAQUE', tagColor: 'bg-jw-neon text-black',
         blocks: [
-          {
-            id: 'q-b1', type: 'simple', phase: 'Bloco 1 • Aquecimento',
-            title: '20 min Corrida Leve', pace: '06:00 a 06:10 /km', zone: 'Z1 / Z2',
-            zoneClass: 'bg-blue-500/15 text-blue-400 border-blue-500/30', icon: 'footprints',
-            notes: 'Solte o corpo gradualmente, mantendo respiração confortável antes dos tiros.'
-          },
-          {
-            id: 'q-b2', type: 'intervals', phase: 'Bloco 2 • Treino Principal',
-            title: '7 x 200 metros', pace: '03:25 a 03:35 /km', rest: '1:30 min parado entre cada tiro',
-            reps: 7, repLabel: 'Tiro', zone: 'Z5 • VO2 / Velocidade',
-            zoneClass: 'bg-jw-neon/15 text-jw-neon border-jw-neon/30', icon: 'zap',
-            timerPreset: { sets: 7, work: 42, rest: 90, subtitle: '200m @ 03:30/km' }
-          },
-          {
-            id: 'q-b3', type: 'simple', phase: 'Bloco 3 • Desaquecimento',
-            title: '20 min Trote Regenerativo', pace: '06:00 a 06:15 /km', zone: 'Z1 • Recuperação',
-            zoneClass: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30', icon: 'wind',
-            notes: 'Baixe a frequência cardíaca com passadas leves e finalize com alongamento suave.'
-          }
-        ]
-      },
-      {
-        id: 'segunda',
-        dayShort: 'SEG',
-        title: 'Rodagem + Educativos',
-        subtitle: 'Base Aeróbica & Técnica',
-        estimatedTime: '~45 min',
-        estimatedDist: '6.0 km',
-        tag: 'BASE',
-        tagColor: 'bg-jw-cyan/20 text-jw-cyan',
-        blocks: [
-          {
-            id: 's-b1', type: 'simple', phase: 'Bloco 1 • Mobilidade',
-            title: '10 min Mobilidade + Educativos', pace: 'Sem pressão', zone: 'Técnica',
-            zoneClass: 'bg-purple-500/15 text-purple-300 border-purple-500/30', icon: 'sparkles',
-            notes: 'Skipping baixo/alto, anfersen e deslocamento lateral (2 séries de 20m cada).'
-          },
-          {
-            id: 's-b2', type: 'simple', phase: 'Bloco 2 • Treino Principal',
-            title: '30 min Rodagem Confortável', pace: '05:45 a 06:05 /km', zone: 'Z2 • Aeróbica',
-            zoneClass: 'bg-blue-500/15 text-blue-400 border-blue-500/30', icon: 'route',
-            notes: 'Ritmo constante, postura ereta e cadência leve.'
-          },
-          {
-            id: 's-b3', type: 'intervals', phase: 'Bloco 3 • Acelerações',
-            title: '4 x 100m Progressivos', pace: 'Livre forte (85%)', rest: '45 seg caminhando',
-            reps: 4, repLabel: 'Reta', zone: 'Z4 • Técnica',
-            zoneClass: 'bg-amber-500/15 text-amber-400 border-amber-500/30', icon: 'trending-up',
-            timerPreset: { sets: 4, work: 20, rest: 45, subtitle: '100m progressivo' }
-          }
-        ]
-      },
-      {
-        id: 'sabado',
-        dayShort: 'SÁB',
-        title: 'Longão Progressivo',
-        subtitle: 'Resistência Específica',
-        estimatedTime: '~1h10',
-        estimatedDist: '12.0 km',
-        tag: 'LONGÃO',
-        tagColor: 'bg-amber-500/20 text-amber-400',
-        blocks: [
-          {
-            id: 'sb-b1', type: 'simple', phase: 'Bloco 1 • Controle',
-            title: '6 km em Ritmo Confortável', pace: '05:55 a 06:10 /km', zone: 'Z2 • Aeróbica',
-            zoneClass: 'bg-blue-500/15 text-blue-400 border-blue-500/30', icon: 'compass',
-            notes: 'Hidrate-se bem a cada 3 km e economize energia.'
-          },
-          {
-            id: 'sb-b2', type: 'simple', phase: 'Bloco 2 • Progressão',
-            title: '4 km em Ritmo Moderado', pace: '05:25 a 05:40 /km', zone: 'Z3 • Tempo Run',
-            zoneClass: 'bg-amber-500/15 text-amber-400 border-amber-500/30', icon: 'flame',
-            notes: 'Aumente a cadência mantendo ombros relaxados.'
-          },
-          {
-            id: 'sb-b3', type: 'simple', phase: 'Bloco 3 • Fechamento',
-            title: '2 km Solto para Baixar FC', pace: '06:00 a 06:20 /km', zone: 'Z1 • Regenerativo',
-            zoneClass: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30', icon: 'wind',
-            notes: 'Finalize confortável e registre seu feedback no app!'
-          }
+          { id: 'q-b1', type: 'simple', phase: 'Aquecimento', title: '20 min Corrida Leve', pace: '06:00 a 06:10 /km', zone: 'Z1 / Z2', icon: 'footprints' },
+          { id: 'q-b2', type: 'intervals', phase: 'Principal', title: '7 x 200 metros', pace: '03:25 a 03:35 /km', rest: '1:30 parado', reps: 7, repLabel: 'Tiro', icon: 'zap', timerPreset: { sets: 7, work: 42, rest: 90 } },
+          { id: 'q-b3', type: 'simple', phase: 'Desaquecimento', title: '20 min Trote Regenerativo', pace: '06:00 a 06:15 /km', zone: 'Z1', icon: 'wind' }
         ]
       }
     ];
 
-    const STORAGE_KEY_WORKOUTS = 'jw_runners_workouts_v1';
-    const STORAGE_KEY_PROGRESS = 'jw_runners_progress_v1';
-    const STORAGE_KEY_HISTORY = 'jw_runners_history_v1';
-    const STORAGE_KEY_COACH_PWD = 'jw_runners_coach_pwd_v1';
-
-    let WORKOUTS = JSON.parse(localStorage.getItem(STORAGE_KEY_WORKOUTS) || 'null') || DEFAULT_WORKOUTS;
-    let progressState = JSON.parse(localStorage.getItem(STORAGE_KEY_PROGRESS) || '{}');
-    let historyList = JSON.parse(localStorage.getItem(STORAGE_KEY_HISTORY) || '[]');
-    let currentWorkoutId = WORKOUTS[0]?.id || '';
+    const SESSION_KEY = 'jw_athlete_session_v1';
+    let currentAthleteId = null;
+    let coachTargetId = null;
+    let athleteData = { name: '', dob: '', workouts: DEFAULT_WORKOUTS, progress: {}, history: [] };
+    let currentWorkoutId = 'quarta';
     let selectedPSE = null;
     let coachUnlocked = false;
 
-    function saveWorkouts() { localStorage.setItem(STORAGE_KEY_WORKOUTS, JSON.stringify(WORKOUTS)); }
-    function saveProgress() { localStorage.setItem(STORAGE_KEY_PROGRESS, JSON.stringify(progressState)); }
-    function saveHistory() { localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(historyList)); }
-    function getCoachPwd() { return localStorage.getItem(STORAGE_KEY_COACH_PWD) || 'jw2026'; }
+    const normalizeKey = (name, dob) => {
+      const cleanName = name.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '_');
+      return `${cleanName}__${dob.trim()}`;
+    };
 
-    function showToast(message, type = 'success') {
-      const container = document.getElementById('toast-container');
-      const toast = document.createElement('div');
-      const colors = {
-        success: 'bg-jw-neon text-black border-jw-neonDark',
-        info: 'bg-jw-card text-white border-jw-cyan/60',
-        error: 'bg-red-500/95 text-white border-red-400'
-      };
-      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border text-xs font-bold shadow-xl flex items-center gap-2 transition-all duration-300 ${colors[type] || colors.info}`;
-      toast.innerHTML = `<span>${message}</span>`;
-      container.appendChild(toast);
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transform = 'translateY(-8px)';
-        setTimeout(() => toast.remove(), 300);
-      }, 2600);
+    const showToast = (msg, type = 'success') => {
+      const el = document.createElement('div');
+      el.className = `px-4 py-3 rounded-xl text-xs font-bold shadow-xl ${type === 'error' ? 'bg-red-500 text-white' : 'bg-jw-neon text-black'}`;
+      el.textContent = msg;
+      document.getElementById('toast-container').appendChild(el);
+      setTimeout(() => el.remove(), 2500);
+    };
+
+    const refreshIcons = () => { if (window.lucide) window.lucide.createIcons(); };
+
+    window.openAuthModal = () => document.getElementById('auth-modal').classList.remove('hidden');
+
+    window.loginAthlete = async () => {
+      const name = document.getElementById('auth-name').value.trim();
+      const dob = document.getElementById('auth-dob').value.trim();
+      if (!name || !dob) { showToast('Preencha nome e data de nascimento.', 'error'); return; }
+      const id = normalizeKey(name, dob);
+      await loadAthlete(id, name, dob);
+      localStorage.setItem(SESSION_KEY, JSON.stringify({ id, name, dob }));
+      document.getElementById('auth-modal').classList.add('hidden');
+    };
+
+    async function loadAthlete(id, name = '', dob = '') {
+      currentAthleteId = id;
+      const ref = doc(db, 'athletes', id);
+      const snap = await getDoc(ref);
+      if (snap.exists()) {
+        athleteData = { workouts: DEFAULT_WORKOUTS, progress: {}, history: [], ...snap.data() };
+      } else {
+        athleteData = { name, dob, workouts: DEFAULT_WORKOUTS, progress: {}, history: [], updatedAt: serverTimestamp() };
+        await setDoc(ref, athleteData);
+      }
+      currentWorkoutId = athleteData.workouts[0]?.id || 'quarta';
+      document.getElementById('athlete-badge').textContent = `${athleteData.name} • ${athleteData.dob}`;
+      renderAll();
     }
 
-    function switchTab(tabId) {
+    async function persistAthlete(targetId = currentAthleteId, payload = athleteData) {
+      if (!targetId) return;
+      await setDoc(doc(db, 'athletes', targetId), { ...payload, updatedAt: serverTimestamp() }, { merge: true });
+    }
+
+    window.switchTab = async (tabId) => {
       if (tabId === 'treinador' && !coachUnlocked) {
-        const typedPwd = prompt('Digite a senha do treinador:');
-        if (typedPwd === null) return;
-        if (typedPwd.trim() !== getCoachPwd()) {
-          showToast('Senha incorreta!', 'error');
-          return;
-        }
+        const pwd = prompt('Senha do treinador:');
+        if (pwd !== 'jw2026') { showToast('Senha incorreta.', 'error'); return; }
         coachUnlocked = true;
-        showToast('Painel do treinador liberado.');
+        await loadCoachRoster();
       }
-
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      const panel = document.getElementById(`tab-${tabId}`);
-      if (panel) panel.classList.add('active');
-
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        const isActive = btn.dataset.tab === tabId;
-        btn.classList.toggle('text-jw-neon', isActive);
-        btn.classList.toggle('text-jw-muted', !isActive);
+      document.getElementById(`tab-${tabId}`).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        const active = b.dataset.tab === tabId;
+        b.classList.toggle('text-jw-neon', active);
+        b.classList.toggle('text-jw-muted', !active);
       });
+      refreshIcons();
+    };
 
-      if (tabId === 'historico') renderHistory();
-      if (tabId === 'treinador') renderCoachWorkoutsList();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.coachLogout = () => { coachUnlocked = false; window.switchTab('treinos'); };
+
+    async function loadCoachRoster() {
+      const snap = await getDocs(collection(db, 'athletes'));
+      const select = document.getElementById('coach-athlete-select');
+      const items = [];
+      snap.forEach(d => items.push({ id: d.id, ...d.data() }));
+      coachTargetId = coachTargetId || currentAthleteId || items[0]?.id;
+      select.innerHTML = items.map(a => `<option value="${a.id}" ${a.id === coachTargetId ? 'selected' : ''}>${a.name || a.id} (${a.dob || ''})</option>`).join('');
+      if (coachTargetId) await window.coachSelectAthlete(coachTargetId);
+    }
+
+    window.coachSelectAthlete = async (id) => {
+      coachTargetId = id;
+      const snap = await getDoc(doc(db, 'athletes', id));
+      if (!snap.exists()) return;
+      const d = snap.data();
+      const w = d.workouts?.[0] || DEFAULT_WORKOUTS[0];
+      document.getElementById('cf-day').value = w.dayShort || 'QUA';
+      document.getElementById('cf-title').value = w.title || '';
+      document.getElementById('cf-subtitle').value = w.subtitle || '';
+      document.getElementById('cf-b2').value = w.blocks?.[1]?.title || '';
+      const fb = document.getElementById('coach-feedback-list');
+      fb.innerHTML = (d.history || []).slice(0, 5).map(h => `<div class="bg-jw-card border border-jw-border rounded-xl p-3 text-xs"><strong class="text-white">${h.workoutTitle}</strong> • PSE ${h.pse}/10 • ${h.distance}<p class="text-jw-muted mt-1">${h.notes}</p></div>`).join('') || '<p class="text-xs text-jw-muted">Sem feedbacks ainda.</p>';
+    };
+
+    window.saveCoachWorkout = async () => {
+      if (!coachTargetId) return;
+      const snap = await getDoc(doc(db, 'athletes', coachTargetId));
+      const d = snap.exists() ? snap.data() : { workouts: DEFAULT_WORKOUTS };
+      const updated = [{
+        ...(d.workouts?.[0] || DEFAULT_WORKOUTS[0]),
+        dayShort: (document.getElementById('cf-day').value || 'QUA').toUpperCase(),
+        title: document.getElementById('cf-title').value || 'Treino Atualizado',
+        subtitle: document.getElementById('cf-subtitle').value || 'Sessão Individual',
+        blocks: [
+          DEFAULT_WORKOUTS[0].blocks[0],
+          { ...DEFAULT_WORKOUTS[0].blocks[1], title: document.getElementById('cf-b2').value || 'Bloco Principal' },
+          DEFAULT_WORKOUTS[0].blocks[2]
+        ]
+      }];
+      await persistAthlete(coachTargetId, { workouts: updated });
+      if (coachTargetId === currentAthleteId) { athleteData.workouts = updated; renderAll(); }
+      showToast('Treino salvo no Firestore!');
+    };
+
+    function renderAll() {
+      const w = athleteData.workouts.find(x => x.id === currentWorkoutId) || athleteData.workouts[0];
+      document.getElementById('workout-selector').innerHTML = athleteData.workouts.map(x => `<button onclick="window.selectWorkout('${x.id}')" class="shrink-0 px-3 py-2 rounded-xl border text-xs font-bold ${x.id === w.id ? 'border-jw-neon bg-jw-card text-jw-neon' : 'border-jw-border bg-jw-card/60 text-jw-muted'}">${x.dayShort}</button>`).join('');
+      document.getElementById('workout-header-card').innerHTML = `<h1 class="text-lg font-black">${w.title}</h1><p class="text-xs text-jw-muted">${w.subtitle}</p>`;
+      document.getElementById('workout-blocks').innerHTML = w.blocks.map(b => {
+        const done = !!athleteData.progress?.[b.id];
+        return `<div class="bg-jw-card border border-jw-border rounded-2xl p-4 flex items-center justify-between gap-3"><div><span class="text-[10px] text-jw-muted uppercase font-bold">${b.phase}</span><h3 class="text-sm font-bold">${b.title}</h3></div><button onclick="window.toggleBlock('${b.id}')" class="w-7 h-7 rounded-lg border font-black ${done ? 'bg-jw-neon text-black border-jw-neon' : 'border-jw-border'}">✓</button></div>`;
+      }).join('');
+      const doneCount = w.blocks.filter(b => !!athleteData.progress?.[b.id]).length;
+      document.getElementById('week-progress-label').textContent = `${doneCount}/${w.blocks.length} concluídos`;
+      document.getElementById('history-list').innerHTML = (athleteData.history || []).map(h => `<div class="bg-jw-card border border-jw-border rounded-2xl p-4 text-xs"><div class="flex justify-between"><strong class="text-white">${h.workoutTitle}</strong><span class="text-jw-neon font-bold">PSE ${h.pse}/10</span></div><p class="text-jw-muted mt-1">${h.date} • ${h.distance} • ${h.duration}</p><p class="mt-1.5 text-slate-300">${h.notes}</p></div>`).join('') || '<div class="bg-jw-card border border-jw-border rounded-2xl p-6 text-center text-xs text-jw-muted">Nenhum treino finalizado ainda.</div>';
       refreshIcons();
     }
 
-    function coachLogout() {
-      coachUnlocked = false;
-      switchTab('treinos');
-      showToast('Área do treinador bloqueada.', 'info');
-    }
+    window.selectWorkout = (id) => { currentWorkoutId = id; renderAll(); };
+    window.toggleBlock = async (blockId) => {
+      athleteData.progress = { ...(athleteData.progress || {}), [blockId]: !athleteData.progress?.[blockId] };
+      renderAll();
+      await persistAthlete(currentAthleteId, { progress: athleteData.progress });
+    };
 
-    function getWorkoutDoneCount() {
-      const uniqueIds = new Set(historyList.map(h => h.workoutId));
-      return WORKOUTS.filter(w => uniqueIds.has(w.id)).length;
-    }
+    document.getElementById('pse-grid').innerHTML = Array.from({ length: 10 }, (_, i) => `<button type="button" onclick="window.setPSE(${i + 1})" class="h-9 rounded-xl border border-jw-border bg-jw-bg text-xs font-black">${i + 1}</button>`).join('');
+    window.setPSE = (v) => { selectedPSE = v; document.getElementById('pse-badge').textContent = `PSE: ${v}/10`; };
 
-    function renderWorkoutSelector() {
-      const container = document.getElementById('workout-selector');
-      const doneIds = new Set(historyList.map(h => h.workoutId));
-      document.getElementById('week-progress-label').textContent = `${getWorkoutDoneCount()}/${WORKOUTS.length} concluídos`;
-
-      container.innerHTML = WORKOUTS.map(w => {
-        const active = w.id === currentWorkoutId;
-        const done = doneIds.has(w.id);
-        return `
-          <button onclick="selectWorkout('${w.id}')"
-            class="shrink-0 min-w-[106px] text-left p-2.5 rounded-xl border transition ${active ? 'bg-jw-card border-jw-neon shadow-sm' : 'bg-jw-card/60 border-jw-border hover:border-jw-border'}">
-            <div class="flex items-center justify-between gap-1 mb-1">
-              <span class="text-[10px] font-black tracking-wider ${active ? 'text-jw-neon' : 'text-jw-muted'}">${w.dayShort}</span>
-              ${done ? '<i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400"></i>' : ''}
-            </div>
-            <p class="text-xs font-bold text-white truncate">${w.subtitle}</p>
-          </button>
-        `;
-      }).join('');
-    }
-
-    function selectWorkout(id) {
-      currentWorkoutId = id;
-      renderWorkoutView();
-    }
-
-    function renderWorkoutView() {
-      const w = WORKOUTS.find(item => item.id === currentWorkoutId) || WORKOUTS[0];
-      if (!w) return;
-      currentWorkoutId = w.id;
-      renderWorkoutSelector();
-
-      document.getElementById('workout-header-card').innerHTML = `
-        <div class="flex items-start justify-between gap-2">
-          <div>
-            <span class="inline-block text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full ${w.tagColor || 'bg-jw-neon text-black'} mb-2">${w.tag || 'TREINO'}</span>
-            <h1 class="text-xl font-black tracking-tight text-white">${w.title}</h1>
-            <p class="text-xs text-jw-muted mt-0.5">${w.subtitle}</p>
-          </div>
-          <div class="w-10 h-10 rounded-xl bg-jw-bg border border-jw-border flex items-center justify-center text-jw-neon shrink-0">
-            <i data-lucide="flame" class="w-5 h-5"></i>
-          </div>
-        </div>
-        <div class="grid grid-cols-2 gap-2 mt-4 pt-3 border-t border-jw-border/70">
-          <div class="flex items-center gap-2 text-xs text-jw-muted">
-            <i data-lucide="clock" class="w-4 h-4 text-jw-neon"></i>
-            <span>Tempo: <strong class="text-white">${w.estimatedTime}</strong></span>
-          </div>
-          <div class="flex items-center gap-2 text-xs text-jw-muted">
-            <i data-lucide="map-pin" class="w-4 h-4 text-jw-cyan"></i>
-            <span>Volume: <strong class="text-white">${w.estimatedDist}</strong></span>
-          </div>
-        </div>
-      `;
-
-      document.getElementById('workout-blocks').innerHTML = w.blocks.map(block => {
-        if (block.type === 'simple') {
-          const isChecked = !!progressState[block.id];
-          return `
-            <div class="bg-jw-card border ${isChecked ? 'border-jw-neon/60' : 'border-jw-border'} rounded-2xl p-4 transition">
-              <div class="flex items-start justify-between gap-3">
-                <div class="flex items-start gap-3">
-                  <div class="w-9 h-9 rounded-xl ${isChecked ? 'bg-jw-neon text-black' : 'bg-jw-bg text-jw-neon border border-jw-border'} flex items-center justify-center shrink-0 mt-0.5">
-                    <i data-lucide="${block.icon || 'footprints'}" class="w-4 h-4"></i>
-                  </div>
-                  <div>
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-jw-muted block">${block.phase}</span>
-                    <h3 class="text-sm font-extrabold text-white mt-0.5 ${isChecked ? 'line-through opacity-70' : ''}">${block.title}</h3>
-                    <div class="flex flex-wrap items-center gap-1.5 mt-2">
-                      <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-jw-bg border border-jw-border text-white">Pace: ${block.pace}</span>
-                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-md border ${block.zoneClass || 'bg-blue-500/15 text-blue-400 border-blue-500/30'}">${block.zone || 'Z2'}</span>
-                    </div>
-                    ${block.notes ? `<p class="text-[11px] text-jw-muted mt-2 leading-relaxed">${block.notes}</p>` : ''}
-                  </div>
-                </div>
-                <button onclick="toggleSimpleBlock('${block.id}')"
-                  class="w-7 h-7 rounded-lg border-2 flex items-center justify-center shrink-0 transition active:scale-90 ${isChecked ? 'bg-jw-neon border-jw-neon text-black' : 'border-jw-border bg-jw-bg text-transparent hover:border-jw-neon/60'}">
-                  <i data-lucide="check" class="w-4 h-4 stroke-[3]"></i>
-                </button>
-              </div>
-            </div>
-          `;
-        }
-
-        const repsDone = Array.isArray(progressState[block.id]) ? progressState[block.id] : [];
-        const allDone = repsDone.length === block.reps;
-        const buttonsHtml = Array.from({ length: block.reps }, (_, idx) => {
-          const num = idx + 1;
-          const done = repsDone.includes(num);
-          return `
-            <button onclick="toggleIntervalRep('${block.id}', ${num}, ${block.reps})"
-              class="h-10 rounded-xl border font-black text-xs flex flex-col items-center justify-center transition active:scale-90 ${done ? 'bg-jw-neon border-jw-neon text-black glow-neon' : 'bg-jw-bg border-jw-border text-white hover:border-jw-neon/60'}">
-              <span class="text-[9px] font-bold opacity-75 leading-none">${block.repLabel || 'Tiro'}</span>
-              <span class="leading-tight">${num}</span>
-            </button>
-          `;
-        }).join('');
-
-        const preset = block.timerPreset || { sets: block.reps, work: 42, rest: 90, subtitle: block.title };
-        return `
-          <div class="bg-jw-card border ${allDone ? 'border-jw-neon/80' : 'border-jw-neon/35'} rounded-2xl p-4 space-y-3.5 relative overflow-hidden">
-            <div class="flex items-start justify-between gap-2">
-              <div class="flex items-start gap-3">
-                <div class="w-9 h-9 rounded-xl bg-jw-neon text-black flex items-center justify-center shrink-0 mt-0.5">
-                  <i data-lucide="${block.icon || 'zap'}" class="w-5 h-5 fill-black"></i>
-                </div>
-                <div>
-                  <span class="text-[10px] font-black uppercase tracking-wider text-jw-neon block">${block.phase}</span>
-                  <h3 class="text-base font-black text-white mt-0.5">${block.title}</h3>
-                </div>
-              </div>
-              <span class="text-[11px] font-black px-2 py-0.5 rounded-full bg-jw-bg border border-jw-border text-jw-neon shrink-0">${repsDone.length}/${block.reps}</span>
-            </div>
-            <div class="flex flex-wrap items-center gap-1.5">
-              <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-jw-bg border border-jw-border text-white">Alvo: <span class="text-jw-neon">${block.pace}</span></span>
-              <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-jw-bg border border-jw-border text-jw-cyan">Pausa: ${block.rest}</span>
-            </div>
-            <div>
-              <p class="text-[10px] font-semibold uppercase tracking-wider text-jw-muted mb-2">Toque para marcar cada repetição concluída:</p>
-              <div class="grid grid-cols-4 sm:grid-cols-7 gap-2">${buttonsHtml}</div>
-            </div>
-            <button onclick='openInTimer(${JSON.stringify(preset)})'
-              class="w-full py-2.5 rounded-xl bg-jw-bg hover:bg-jw-cardHover border border-jw-neon/40 text-jw-neon text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 transition active:scale-[0.98]">
-              <i data-lucide="timer" class="w-4 h-4"></i>
-              Abrir no Cronômetro
-            </button>
-          </div>
-        `;
-      }).join('');
-      refreshIcons();
-    }
-
-    function toggleSimpleBlock(blockId) {
-      progressState[blockId] = !progressState[blockId];
-      saveProgress();
-      renderWorkoutView();
-    }
-
-    function toggleIntervalRep(blockId, repNum, totalReps) {
-      if (!Array.isArray(progressState[blockId])) progressState[blockId] = [];
-      const arr = progressState[blockId];
-      const idx = arr.indexOf(repNum);
-      if (idx >= 0) arr.splice(idx, 1);
-      else {
-        arr.push(repNum);
-        arr.sort((a, b) => a - b);
-        if (arr.length === totalReps) showToast(`Parabéns! Todas as ${totalReps} repetições concluídas!`);
-      }
-      saveProgress();
-      renderWorkoutView();
-    }
-
-    function getPseColor(val) {
-      if (val <= 3) return 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40';
-      if (val <= 5) return 'bg-sky-500/20 text-sky-300 border-sky-500/40';
-      if (val <= 7) return 'bg-amber-500/20 text-amber-400 border-amber-500/40';
-      if (val <= 9) return 'bg-orange-500/20 text-orange-400 border-orange-500/40';
-      return 'bg-red-500/20 text-red-400 border-red-500/40';
-    }
-
-    function renderPseGrid() {
-      const grid = document.getElementById('pse-grid');
-      grid.innerHTML = Array.from({ length: 10 }, (_, i) => {
-        const val = i + 1;
-        const active = selectedPSE === val;
-        return `<button type="button" onclick="selectPse(${val})" class="h-10 rounded-xl border font-black text-sm transition ${active ? getPseColor(val) + ' ring-1 ring-white/50 scale-[1.03]' : 'bg-jw-bg text-jw-muted border-jw-border hover:text-white'}">${val}</button>`;
-      }).join('');
-      const badge = document.getElementById('pse-badge');
-      badge.textContent = selectedPSE ? `PSE: ${selectedPSE}/10` : 'PSE: —';
-      badge.className = selectedPSE ? `text-xs font-bold px-2.5 py-1 rounded-full border ${getPseColor(selectedPSE)}` : 'text-xs font-bold px-2.5 py-1 rounded-full bg-jw-border text-jw-muted';
-    }
-
-    function selectPse(val) { selectedPSE = val; renderPseGrid(); }
-
-    document.getElementById('btn-finish-workout').addEventListener('click', () => {
-      const w = WORKOUTS.find(item => item.id === currentWorkoutId) || WORKOUTS[0];
-      if (!selectedPSE) { showToast('Selecione sua Percepção de Esforço (PSE 1 a 10).', 'error'); return; }
-      historyList.unshift({
-        id: Date.now(), workoutId: w.id, workoutTitle: w.title,
-        date: new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' }),
-        time: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
+    document.getElementById('btn-finish-workout').addEventListener('click', async () => {
+      if (!selectedPSE) { showToast('Escolha a PSE (1 a 10).', 'error'); return; }
+      const w = athleteData.workouts.find(x => x.id === currentWorkoutId) || athleteData.workouts[0];
+      const entry = {
+        workoutTitle: w.title,
+        date: new Date().toLocaleDateString('pt-BR'),
         pse: selectedPSE,
         distance: document.getElementById('fb-distance').value.trim() ? `${document.getElementById('fb-distance').value.trim()} km` : '—',
         duration: document.getElementById('fb-duration').value.trim() || '—',
         notes: document.getElementById('fb-notes').value.trim() || 'Sem observações.'
-      });
-      saveHistory();
+      };
+      athleteData.history = [entry, ...(athleteData.history || [])];
       selectedPSE = null;
+      document.getElementById('pse-badge').textContent = 'PSE: —';
       document.getElementById('fb-distance').value = '';
       document.getElementById('fb-duration').value = '';
       document.getElementById('fb-notes').value = '';
-      renderPseGrid();
-      renderWorkoutSelector();
-      showToast('Treino finalizado e salvo no Histórico!');
-      refreshIcons();
+      renderAll();
+      await persistAthlete(currentAthleteId, { history: athleteData.history });
+      showToast('Feedback enviado ao Firestore!');
     });
 
-    function formatPace(sec) {
-      if (!isFinite(sec) || sec <= 0) return '--:--';
-      const mins = Math.floor(sec / 60), secs = Math.round(sec % 60);
-      return secs === 60 ? `${String(mins + 1).padStart(2, '0')}:00` : `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-    }
-    function formatTimeHMS(t) {
-      return `${String(Math.floor(t / 3600)).padStart(2, '0')}:${String(Math.floor((t % 3600) / 60)).padStart(2, '0')}:${String(Math.round(t % 60)).padStart(2, '0')}`;
-    }
-    function setCalcMode(mode) {
-      document.getElementById('calc-panel-pace').classList.toggle('hidden', mode !== 'pace');
-      document.getElementById('calc-panel-time').classList.toggle('hidden', mode !== 'time');
-      document.getElementById('calc-mode-pace').className = mode === 'pace' ? 'py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition bg-jw-neon text-black' : 'py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition text-jw-muted hover:text-white';
-      document.getElementById('calc-mode-time').className = mode === 'time' ? 'py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition bg-jw-cyan text-black' : 'py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition text-jw-muted hover:text-white';
-      if (mode === 'time') calculateProjection();
-    }
-    function setQuickDistance(kmVal, unit) {
-      document.getElementById('calc-dist-value').value = unit === 'm' ? Math.round(kmVal * 1000) : kmVal;
-      document.getElementById('calc-dist-unit').value = unit;
-      calculatePace();
-    }
-    function calculatePace() {
-      const distRaw = parseFloat(document.getElementById('calc-dist-value').value) || 0;
-      const distKm = document.getElementById('calc-dist-unit').value === 'm' ? distRaw / 1000 : distRaw;
-      const totalSec = (parseInt(document.getElementById('calc-h').value) || 0) * 3600 + (parseInt(document.getElementById('calc-m').value) || 0) * 60 + (parseInt(document.getElementById('calc-s').value) || 0);
-      if (distKm <= 0 || totalSec <= 0) return;
-      document.getElementById('res-pace').textContent = formatPace(totalSec / distKm);
-      document.getElementById('res-speed').textContent = (distKm / (totalSec / 3600)).toFixed(1);
-    }
-    function calculateProjection() {
-      const distKm = parseFloat(document.getElementById('proj-dist').value) || 0;
-      const secPerKm = (parseInt(document.getElementById('proj-min').value) || 0) * 60 + (parseInt(document.getElementById('proj-sec').value) || 0);
-      if (distKm <= 0 || secPerKm <= 0) return;
-      document.getElementById('res-proj-time').textContent = formatTimeHMS(distKm * secPerKm);
-      const splits = [1, 5, 10, 21.1, 42.2].filter(d => d <= distKm + 0.01);
-      if (!splits.includes(distKm)) splits.push(distKm);
-      splits.sort((a, b) => a - b);
-      document.getElementById('splits-table').innerHTML = splits.map(d => `<div class="flex items-center justify-between bg-jw-bg border border-jw-border rounded-lg px-3 py-2"><span class="text-jw-muted font-semibold">${d} km</span><span class="text-white font-bold tabular-nums">${formatTimeHMS(d * secPerKm)}</span></div>`).join('');
-    }
-    function renderZones() {
-      const baseSec = (parseInt(document.getElementById('z-ref-min').value) || 5) * 60 + (parseInt(document.getElementById('z-ref-sec').value) || 0);
-      const zones = [
-        { code: 'Z1', name: 'Regenerativo', desc: 'Recuperação ativa', minF: 1.24, maxF: 1.35, color: 'text-emerald-400', bar: 'bg-emerald-400' },
-        { code: 'Z2', name: 'Aeróbico Leve', desc: 'Base de resistência', minF: 1.13, maxF: 1.23, color: 'text-blue-400', bar: 'bg-blue-400' },
-        { code: 'Z3', name: 'Moderado / Tempo', desc: 'Ritmo sustentado', minF: 1.05, maxF: 1.12, color: 'text-amber-400', bar: 'bg-amber-400' },
-        { code: 'Z4', name: 'Limiar Anaeróbico', desc: 'Ritmo forte e 10km', minF: 0.96, maxF: 1.04, color: 'text-orange-400', bar: 'bg-orange-400' },
-        { code: 'Z5', name: 'VO2 Máx / Tiros', desc: 'Velocidade máxima', minF: 0.85, maxF: 0.95, color: 'text-jw-neon', bar: 'bg-jw-neon' }
-      ];
-      document.getElementById('zones-list').innerHTML = zones.map(z => `<div class="bg-jw-bg border border-jw-border rounded-xl p-3 flex items-center justify-between gap-3"><div class="flex items-center gap-3 min-w-0"><div class="w-1.5 h-9 rounded-full ${z.bar} shrink-0"></div><div class="min-w-0"><p class="text-xs font-extrabold ${z.color}">${z.code} • ${z.name}</p><p class="text-[10px] text-jw-muted truncate">${z.desc}</p></div></div><span class="text-xs font-black text-white tabular-nums shrink-0">${formatPace(baseSec * z.minF)} – ${formatPace(baseSec * z.maxF)}</span></div>`).join('');
-    }
-
-    const RING_C = 2 * Math.PI * 96;
-    let timerConfig = { sets: 7, work: 42, rest: 90, subtitle: '200m @ 03:30/km' };
-    let timerState = { running: false, phase: 'ready', currentSet: 1, remaining: 42, phaseTotal: 42, intervalId: null };
-    let audioCtx = null;
-    function playBeep(freq = 880, dur = 0.16, count = 1) {
-      if (!document.getElementById('cfg-sound').checked) return;
-      try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        for (let i = 0; i < count; i++) {
-          const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-          osc.type = 'sine'; osc.frequency.value = freq; gain.gain.value = 0.18;
-          osc.connect(gain); gain.connect(audioCtx.destination);
-          const s = audioCtx.currentTime + i * (dur + 0.08);
-          osc.start(s); osc.stop(s + dur);
-        }
-      } catch (e) {}
-    }
-    function formatMMSS(sec) { return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`; }
-    function updateTimerUI() {
-      document.getElementById('timer-display').textContent = formatMMSS(Math.max(0, timerState.remaining));
-      document.getElementById('timer-round-label').textContent = `Série ${Math.min(timerState.currentSet, timerConfig.sets)} / ${timerConfig.sets}`;
-      document.getElementById('timer-subtitle').textContent = timerConfig.subtitle;
-      const ring = document.getElementById('timer-ring');
-      ring.style.strokeDashoffset = RING_C * (1 - (timerState.phaseTotal > 0 ? timerState.remaining / timerState.phaseTotal : 0));
-      const badge = document.getElementById('timer-phase-badge');
-      if (timerState.phase === 'work') { badge.textContent = `TIRO ${timerState.currentSet}/${timerConfig.sets}`; badge.className = 'px-3 py-1 rounded-full text-xs font-black uppercase bg-jw-neon text-black'; ring.style.stroke = '#00E5FF'; }
-      else if (timerState.phase === 'rest') { badge.textContent = 'DESCANSO'; badge.className = 'px-3 py-1 rounded-full text-xs font-black uppercase bg-jw-cyan text-black'; ring.style.stroke = '#38BDF8'; }
-      else if (timerState.phase === 'done') { badge.textContent = 'CONCLUÍDO!'; badge.className = 'px-3 py-1 rounded-full text-xs font-black uppercase bg-emerald-400 text-black'; ring.style.stroke = '#34D399'; }
-      else { badge.textContent = 'PRONTO'; badge.className = 'px-3 py-1 rounded-full text-xs font-black uppercase bg-jw-border text-white'; ring.style.stroke = '#00E5FF'; }
-      document.getElementById('btn-timer-start').innerHTML = timerState.running ? `<i data-lucide="pause" class="w-5 h-5 fill-black"></i> Pausar` : `<i data-lucide="play" class="w-5 h-5 fill-black"></i> ${timerState.phase === 'ready' || timerState.phase === 'done' ? 'Iniciar' : 'Continuar'}`;
-      refreshIcons();
-    }
-    function syncTimerConfig() {
-      const sets = Math.max(1, parseInt(document.getElementById('cfg-sets').value) || 7);
-      const work = Math.max(5, parseInt(document.getElementById('cfg-work').value) || 42);
-      const rest = Math.max(0, parseInt(document.getElementById('cfg-rest').value) || 90);
-      timerConfig = { sets, work, rest, subtitle: `${sets}x ${work}s / ${rest}s pausa` };
-      resetTimer();
-    }
-    function applyWedPreset() {
-      document.getElementById('cfg-sets').value = 7; document.getElementById('cfg-work').value = 42; document.getElementById('cfg-rest').value = 90;
-      timerConfig = { sets: 7, work: 42, rest: 90, subtitle: '200m @ 03:30/km' }; resetTimer();
-      showToast('Preset Quarta-feira (7x 200m) carregado!', 'info');
-    }
-    function openInTimer(preset) {
-      document.getElementById('cfg-sets').value = preset.sets; document.getElementById('cfg-work').value = preset.work; document.getElementById('cfg-rest').value = preset.rest;
-      timerConfig = { ...preset }; resetTimer(); switchTab('cronometro');
-    }
-    function toggleTimer() {
-      if (timerState.running) { clearInterval(timerState.intervalId); timerState.running = false; updateTimerUI(); return; }
-      if (timerState.phase === 'ready' || timerState.phase === 'done') {
-        timerState.phase = 'work'; timerState.currentSet = 1; timerState.remaining = timerConfig.work; timerState.phaseTotal = timerConfig.work; playBeep(920, 0.15, 2);
-      }
-      timerState.running = true; updateTimerUI();
-      timerState.intervalId = setInterval(() => {
-        timerState.remaining -= 1;
-        if (timerState.remaining <= 3 && timerState.remaining > 0) playBeep(560, 0.08, 1);
-        if (timerState.remaining <= 0) {
-          if (timerState.phase === 'work') {
-            if (timerState.currentSet >= timerConfig.sets) { clearInterval(timerState.intervalId); timerState.running = false; timerState.phase = 'done'; timerState.remaining = 0; playBeep(1040, 0.22, 3); showToast('Séries concluídas!'); }
-            else if (timerConfig.rest > 0) { timerState.phase = 'rest'; timerState.remaining = timerConfig.rest; timerState.phaseTotal = timerConfig.rest; playBeep(440, 0.2, 2); }
-            else { timerState.currentSet += 1; timerState.remaining = timerConfig.work; timerState.phaseTotal = timerConfig.work; playBeep(920, 0.15, 2); }
-          } else { timerState.phase = 'work'; timerState.currentSet += 1; timerState.remaining = timerConfig.work; timerState.phaseTotal = timerConfig.work; playBeep(920, 0.15, 2); }
-        }
-        updateTimerUI();
-      }, 1000);
-    }
-    function resetTimer() { clearInterval(timerState.intervalId); timerState = { running: false, phase: 'ready', currentSet: 1, remaining: timerConfig.work, phaseTotal: timerConfig.work, intervalId: null }; updateTimerUI(); }
-
-    function renderHistory() {
-      const container = document.getElementById('history-list');
-      if (!historyList.length) {
-        container.innerHTML = `<div class="bg-jw-card border border-jw-border border-dashed rounded-2xl p-8 text-center"><i data-lucide="calendar-x" class="w-8 h-8 text-jw-muted mx-auto mb-2"></i><p class="text-sm font-bold text-white">Nenhum treino finalizado ainda</p><p class="text-xs text-jw-muted mt-1">Conclua um treino na aba Treinos para aparecer aqui.</p></div>`;
-        refreshIcons(); return;
-      }
-      container.innerHTML = historyList.map(item => `<div class="bg-jw-card border border-jw-border rounded-2xl p-4 space-y-2.5"><div class="flex items-start justify-between gap-2"><div><h3 class="text-sm font-extrabold text-white">${item.workoutTitle}</h3><p class="text-[11px] text-jw-muted">${item.date} às ${item.time}</p></div><span class="text-xs font-black px-2.5 py-1 rounded-full border ${getPseColor(item.pse)} shrink-0">PSE ${item.pse}/10</span></div><div class="flex items-center gap-3 text-xs text-jw-muted"><span><strong class="text-white">Dist:</strong> ${item.distance}</span><span><strong class="text-white">Tempo:</strong> ${item.duration}</span></div><p class="text-xs text-slate-300 bg-jw-bg border border-jw-border rounded-xl p-2.5">"${item.notes}"</p></div>`).join('');
-      refreshIcons();
-    }
-    function copyHistoryToWhatsApp() {
-      if (!historyList.length) { showToast('Nenhum treino no histórico.', 'error'); return; }
-      const text = ['*JW RUNNERS — Resumo*', ...historyList.slice(0, 5).map(h => `\n• *${h.workoutTitle}* (${h.date})\n  Dist: ${h.distance} | Tempo: ${h.duration} | PSE: ${h.pse}/10\n  Obs: ${h.notes}`)].join('\n');
-      const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); showToast('Resumo copiado para o WhatsApp!'); } catch (e) { showToast('Erro ao copiar.', 'error'); }
-      document.body.removeChild(ta);
-    }
-    function clearHistory() { if (!historyList.length) return; historyList = []; saveHistory(); renderHistory(); renderWorkoutSelector(); showToast('Histórico limpo.', 'info'); }
-
-    // =========================================================================
-    // ÁREA DO TREINADOR
-    // =========================================================================
-    function renderCoachWorkoutsList() {
-      const list = document.getElementById('coach-workouts-list');
-      list.innerHTML = WORKOUTS.map(w => `
-        <div class="bg-jw-card border border-jw-border rounded-xl p-3 flex items-center justify-between gap-2">
-          <div class="min-w-0">
-            <span class="text-[10px] font-black text-jw-neon">${w.dayShort}</span>
-            <p class="text-xs font-bold text-white truncate">${w.title}</p>
-            <p class="text-[10px] text-jw-muted truncate">${w.subtitle} • ${w.estimatedDist}</p>
-          </div>
-          <div class="flex gap-1.5 shrink-0">
-            <button onclick="editCoachWorkout('${w.id}')" class="p-2 rounded-lg bg-jw-bg border border-jw-border text-jw-cyan hover:border-jw-cyan transition"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
-            <button onclick="deleteCoachWorkout('${w.id}')" class="p-2 rounded-lg bg-jw-bg border border-jw-border text-jw-muted hover:text-red-400 hover:border-red-400/50 transition"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-          </div>
-        </div>
-      `).join('');
-      refreshIcons();
-    }
-    function startNewWorkout() {
-      document.getElementById('coach-form-title').textContent = 'Adicionar Novo Treino';
-      ['cf-id','cf-day','cf-title','cf-subtitle','cf-time','cf-dist','cf-tag','cf-b1','cf-b2','cf-reps','cf-rest','cf-b3'].forEach(id => document.getElementById(id).value = '');
-    }
-    function editCoachWorkout(id) {
-      const w = WORKOUTS.find(item => item.id === id);
-      if (!w) return;
-      document.getElementById('coach-form-title').textContent = `Editando: ${w.title}`;
-      document.getElementById('cf-id').value = w.id;
-      document.getElementById('cf-day').value = w.dayShort;
-      document.getElementById('cf-title').value = w.title;
-      document.getElementById('cf-subtitle').value = w.subtitle;
-      document.getElementById('cf-time').value = w.estimatedTime;
-      document.getElementById('cf-dist').value = w.estimatedDist;
-      document.getElementById('cf-tag').value = w.tag || '';
-      document.getElementById('cf-b1').value = w.blocks[0]?.title || '';
-      document.getElementById('cf-b2').value = w.blocks[1]?.title || '';
-      document.getElementById('cf-reps').value = w.blocks[1]?.type === 'intervals' ? w.blocks[1].reps : '';
-      document.getElementById('cf-rest').value = w.blocks[1]?.rest || '';
-      document.getElementById('cf-b3').value = w.blocks[2]?.title || '';
-    }
-    function deleteCoachWorkout(id) {
-      if (WORKOUTS.length <= 1) { showToast('Mantenha pelo menos 1 treino.', 'error'); return; }
-      WORKOUTS = WORKOUTS.filter(w => w.id !== id);
-      saveWorkouts();
-      currentWorkoutId = WORKOUTS[0].id;
-      renderCoachWorkoutsList();
-      renderWorkoutView();
-      showToast('Treino excluído.', 'info');
-    }
-    function saveCoachWorkout() {
-      const id = document.getElementById('cf-id').value || ('w_' + Date.now());
-      const day = (document.getElementById('cf-day').value.trim() || 'NOV').toUpperCase();
-      const title = document.getElementById('cf-title').value.trim();
-      const subtitle = document.getElementById('cf-subtitle').value.trim() || 'Sessão de Corrida';
-      if (!title) { showToast('Informe o título do treino.', 'error'); return; }
-      const reps = parseInt(document.getElementById('cf-reps').value) || 0;
-      const b1 = document.getElementById('cf-b1').value.trim() || '15 min Aquecimento Leve';
-      const b2 = document.getElementById('cf-b2').value.trim() || 'Bloco Principal';
-      const b3 = document.getElementById('cf-b3').value.trim() || '10 min Desaquecimento';
-      const rest = document.getElementById('cf-rest').value.trim() || '1:00 parado';
-
-      const newObj = {
-        id, dayShort: day, title, subtitle,
-        estimatedTime: document.getElementById('cf-time').value.trim() || '~45 min',
-        estimatedDist: document.getElementById('cf-dist').value.trim() || '6.0 km',
-        tag: (document.getElementById('cf-tag').value.trim() || 'TREINO').toUpperCase(),
-        tagColor: 'bg-jw-neon text-black',
-        blocks: [
-          { id: `${id}-b1`, type: 'simple', phase: 'Bloco 1 • Aquecimento', title: b1, pace: 'Leve confortável', zone: 'Z1 / Z2', zoneClass: 'bg-blue-500/15 text-blue-400 border-blue-500/30', icon: 'footprints', notes: '' },
-          reps > 0
-            ? { id: `${id}-b2`, type: 'intervals', phase: 'Bloco 2 • Principal', title: b2, pace: 'Conforme prescrito', rest, reps, repLabel: 'Tiro', zone: 'Z4 / Z5', zoneClass: 'bg-jw-neon/15 text-jw-neon border-jw-neon/30', icon: 'zap', timerPreset: { sets: reps, work: 45, rest: 60, subtitle: b2 } }
-            : { id: `${id}-b2`, type: 'simple', phase: 'Bloco 2 • Principal', title: b2, pace: 'Conforme prescrito', zone: 'Z3', zoneClass: 'bg-amber-500/15 text-amber-400 border-amber-500/30', icon: 'flame', notes: '' },
-          { id: `${id}-b3`, type: 'simple', phase: 'Bloco 3 • Desaquecimento', title: b3, pace: 'Solto', zone: 'Z1', zoneClass: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30', icon: 'wind', notes: '' }
-        ]
-      };
-
-      const idx = WORKOUTS.findIndex(w => w.id === id);
-      if (idx >= 0) WORKOUTS[idx] = newObj;
-      else WORKOUTS.push(newObj);
-
-      saveWorkouts();
-      currentWorkoutId = id;
-      renderCoachWorkoutsList();
-      renderWorkoutView();
-      startNewWorkout();
-      showToast('Treino salvo com sucesso!');
-    }
-
-    window.onload = function () {
-      renderWorkoutView();
-      renderPseGrid();
-      calculatePace();
-      renderZones();
-      updateTimerUI();
-      renderHistory();
-      renderCoachWorkoutsList();
-      refreshIcons();
+    window.calculatePace = () => {
+      const dist = parseFloat(document.getElementById('calc-dist-value').value) || 0;
+      const km = document.getElementById('calc-dist-unit').value === 'm' ? dist / 1000 : dist;
+      const sec = (parseInt(document.getElementById('calc-h').value) || 0) * 3600 + (parseInt(document.getElementById('calc-m').value) || 0) * 60 + (parseInt(document.getElementById('calc-s').value) || 0);
+      if (!km || !sec) return;
+      const pace = sec / km;
+      document.getElementById('res-pace').textContent = `${String(Math.floor(pace / 60)).padStart(2, '0')}:${String(Math.round(pace % 60)).padStart(2, '0')}`;
+      document.getElementById('res-speed').textContent = (km / (sec / 3600)).toFixed(1);
     };
+
+    let tId = null, tRem = 42, tRun = false;
+    window.toggleTimer = () => {
+      if (tRun) { clearInterval(tId); tRun = false; document.getElementById('btn-timer-start').textContent = 'Continuar'; return; }
+      tRun = true; document.getElementById('btn-timer-start').textContent = 'Pausar';
+      tId = setInterval(() => {
+        tRem = Math.max(0, tRem - 1);
+        document.getElementById('timer-display').textContent = `00:${String(tRem).padStart(2, '0')}`;
+        if (!tRem) { clearInterval(tId); tRun = false; document.getElementById('btn-timer-start').textContent = 'Iniciar'; }
+      }, 1000);
+    };
+    window.resetTimer = () => { clearInterval(tId); tRun = false; tRem = 42; document.getElementById('timer-display').textContent = '00:42'; document.getElementById('btn-timer-start').textContent = 'Iniciar'; };
+
+    const saved = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+    if (saved?.id) {
+      document.getElementById('auth-modal').classList.add('hidden');
+      loadAthlete(saved.id, saved.name, saved.dob);
+    }
+    refreshIcons();
   </script>
 </body>
 </html>
