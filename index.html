@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-PT" class="dark">
+<html lang="pt-BR" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -65,7 +65,7 @@
 
       <div class="space-y-2.5">
         <div>
-          <label for="auth-name" class="text-[11px] font-semibold text-jw-muted block mb-1">Nome e Apelido</label>
+          <label for="auth-name" class="text-[11px] font-semibold text-jw-muted block mb-1">Nome e Sobrenome</label>
           <input id="auth-name" type="text" placeholder="Ex: Camila Balardini"
             class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-jw-neon" />
         </div>
@@ -76,7 +76,7 @@
         </div>
       </div>
 
-      <button onclick="loginAthlete()"
+      <button type="button" onclick="loginAthlete()"
         class="w-full bg-jw-neon hover:bg-jw-neonDark text-black font-black uppercase tracking-wider text-xs py-3.5 rounded-xl transition glow-neon">
         Entrar no Meu Plano
       </button>
@@ -90,11 +90,11 @@
         <div class="w-9 h-9 rounded-xl bg-white text-black flex items-center justify-center font-black italic tracking-tighter text-base shrink-0">JW</div>
         <div class="min-w-0">
           <span class="text-white font-black italic tracking-tight text-base block leading-none">JW RUNNERS</span>
-          <span id="athlete-badge" class="text-[10px] text-jw-neon font-semibold truncate block mt-0.5">A aguardar acesso</span>
+          <span id="athlete-badge" class="text-[10px] text-jw-neon font-semibold truncate block mt-0.5">Aguardando acesso</span>
         </div>
       </div>
 
-      <button onclick="openAuthModal()" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-jw-card border border-jw-border text-jw-muted hover:text-white shrink-0">
+      <button type="button" onclick="openAuthModal()" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-jw-card border border-jw-border text-jw-muted hover:text-white shrink-0">
         Trocar atleta
       </button>
     </div>
@@ -131,7 +131,7 @@
         </div>
         <textarea id="fb-notes" rows="2" placeholder="Observações para o treinador..."
           class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-jw-neon resize-none"></textarea>
-        <button id="btn-finish-workout"
+        <button id="btn-finish-workout" type="button"
           class="w-full bg-jw-neon hover:bg-jw-neonDark text-black font-black uppercase tracking-wider text-sm py-3.5 rounded-xl flex items-center justify-center gap-2 glow-neon">
           <i data-lucide="check-circle-2" class="w-5 h-5"></i> Finalizar Treino
         </button>
@@ -141,7 +141,7 @@
     <!-- ABA 2: CALCULADORA -->
     <section id="tab-calculadora" class="tab-panel space-y-4">
       <div class="bg-jw-card border border-jw-border rounded-2xl p-4 space-y-3">
-        <h2 class="text-sm font-bold text-white flex items-center gap-2"><i data-lucide="gauge" class="w-4 h-4 text-jw-neon"></i> Calcular Ritmo</h2>
+        <h2 class="text-sm font-bold text-white flex items-center gap-2"><i data-lucide="gauge" class="w-4 h-4 text-jw-neon"></i> Calcular Pace</h2>
         <div class="grid grid-cols-2 gap-2">
           <input id="calc-dist-value" type="number" step="0.01" value="5" class="bg-jw-bg border border-jw-border rounded-xl px-3 py-2.5 text-sm font-bold text-white" />
           <select id="calc-dist-unit" class="bg-jw-bg border border-jw-border rounded-xl px-3 py-2.5 text-sm font-bold text-white">
@@ -154,7 +154,7 @@
           <input id="calc-m" type="number" min="0" max="59" value="25" class="bg-jw-bg border border-jw-border rounded-xl px-3 py-2.5 text-sm font-bold text-center text-white" />
           <input id="calc-s" type="number" min="0" max="59" value="0" class="bg-jw-bg border border-jw-border rounded-xl px-3 py-2.5 text-sm font-bold text-center text-white" />
         </div>
-        <button onclick="calculatePace()" class="w-full bg-jw-neon text-black font-black uppercase text-xs py-3 rounded-xl">Calcular</button>
+        <button type="button" onclick="calculatePace()" class="w-full bg-jw-neon text-black font-black uppercase text-xs py-3 rounded-xl">Calcular</button>
         <div class="grid grid-cols-2 gap-3 text-center">
           <div class="bg-jw-bg border border-jw-border rounded-xl p-3"><span id="res-pace" class="text-2xl font-black text-jw-neon block">05:00</span><span class="text-[10px] text-jw-muted">min / km</span></div>
           <div class="bg-jw-bg border border-jw-border rounded-xl p-3"><span id="res-speed" class="text-2xl font-black text-jw-cyan block">12.0</span><span class="text-[10px] text-jw-muted">km / h</span></div>
@@ -162,7 +162,7 @@
       </div>
     </section>
 
-    <!-- ABA 3: CRONÓMETRO -->
+    <!-- ABA 3: CRONÔMETRO -->
     <section id="tab-cronometro" class="tab-panel space-y-4">
       <div class="bg-jw-card border border-jw-border rounded-2xl p-5 flex flex-col items-center space-y-4">
         <div class="w-full flex items-center justify-between">
@@ -177,8 +177,8 @@
           <span id="timer-display" class="absolute text-5xl font-black tabular-nums">00:42</span>
         </div>
         <div class="grid grid-cols-3 gap-2 w-full">
-          <button id="btn-timer-start" onclick="toggleTimer()" class="col-span-2 bg-jw-neon text-black font-black uppercase text-sm py-3.5 rounded-xl">Iniciar</button>
-          <button onclick="resetTimer()" class="bg-jw-bg border border-jw-border text-white font-bold uppercase text-xs py-3.5 rounded-xl">Reset</button>
+          <button id="btn-timer-start" type="button" onclick="toggleTimer()" class="col-span-2 bg-jw-neon text-black font-black uppercase text-sm py-3.5 rounded-xl">Iniciar</button>
+          <button type="button" onclick="resetTimer()" class="bg-jw-bg border border-jw-border text-white font-bold uppercase text-xs py-3.5 rounded-xl">Reset</button>
         </div>
       </div>
     </section>
@@ -190,11 +190,10 @@
 
     <!-- ABA 5: TREINADOR -->
     <section id="tab-treinador" class="tab-panel space-y-4">
-      <!-- ATLETA & CADASTRO -->
       <div class="bg-jw-card border border-jw-border rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between">
           <h2 class="text-sm font-black text-white">Painel do Treinador</h2>
-          <button onclick="coachLogout()" class="text-xs font-bold text-jw-muted hover:text-red-400">Bloquear</button>
+          <button type="button" onclick="coachLogout()" class="text-xs font-bold text-jw-muted hover:text-red-400">Bloquear</button>
         </div>
 
         <div>
@@ -203,64 +202,75 @@
             class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2.5 text-sm font-bold text-white"></select>
         </div>
 
+        <!-- CLONAR SEMANA ENTRE ATLETAS -->
+        <div class="bg-jw-bg border border-jw-border rounded-xl p-3 space-y-2">
+          <label for="coach-clone-source" class="text-[11px] font-semibold text-jw-cyan block">Copiar semana inteira de:</label>
+          <div class="flex gap-2">
+            <select id="coach-clone-source"
+              class="flex-1 min-w-0 bg-jw-card border border-jw-border rounded-lg px-2.5 py-2 text-xs text-white"></select>
+            <button type="button" onclick="cloneWeekFromAthlete()"
+              class="shrink-0 bg-jw-cyan text-black font-black uppercase text-[10px] px-3 py-2 rounded-lg">
+              Clonar semana
+            </button>
+          </div>
+          <p class="text-[10px] text-jw-muted">Substitui os dias do atleta selecionado acima pelos treinos do atleta de origem.</p>
+        </div>
+
         <details class="bg-jw-bg border border-jw-border rounded-xl p-3">
-          <summary class="text-xs font-bold text-jw-neon cursor-pointer">+ Cadastrar novo atleta antes do 1.º login</summary>
+          <summary class="text-xs font-bold text-jw-neon cursor-pointer">+ Cadastrar novo atleta antes do 1º login</summary>
           <div class="mt-3 space-y-2">
-            <input id="new-ath-name" type="text" placeholder="Nome e Apelido" class="w-full bg-jw-card border border-jw-border rounded-xl px-3 py-2 text-xs text-white" />
+            <input id="new-ath-name" type="text" placeholder="Nome e Sobrenome" class="w-full bg-jw-card border border-jw-border rounded-xl px-3 py-2 text-xs text-white" />
             <input id="new-ath-dob" type="date" class="w-full bg-jw-card border border-jw-border rounded-xl px-3 py-2 text-xs text-white" />
-            <button onclick="createCoachAthlete()" class="w-full bg-white text-black font-black uppercase text-[11px] py-2.5 rounded-xl">Criar ficha no Firestore</button>
+            <button type="button" onclick="createCoachAthlete()" class="w-full bg-white text-black font-black uppercase text-[11px] py-2.5 rounded-xl">Criar ficha no Firestore</button>
           </div>
         </details>
       </div>
 
-      <!-- EDITOR SEMANAL DO ATLETA -->
       <div class="bg-jw-card border border-jw-border rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <h3 class="text-xs font-black uppercase tracking-wider text-jw-neon">Dias da Semana do Atleta</h3>
-          <button onclick="addCoachDay()" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-jw-bg border border-jw-border text-white hover:border-jw-neon">+ Dia</button>
+          <button id="btn-add-coach-day" type="button" onclick="addCoachDay()" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-jw-bg border border-jw-border text-white hover:border-jw-neon">+ Dia</button>
         </div>
         <div id="coach-day-pills" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
 
         <div class="grid grid-cols-3 gap-2">
-          <input id="cf-day" type="text" placeholder="DIA (SEG)" maxlength="4" class="bg-jw-bg border border-jw-border rounded-xl px-3 py-2 text-xs font-bold uppercase" />
-          <input id="cf-time" type="text" placeholder="Tempo (~55 min)" class="bg-jw-bg border border-jw-border rounded-xl px-3 py-2 text-xs" />
-          <input id="cf-dist" type="text" placeholder="Dist (7.5 km)" class="bg-jw-bg border border-jw-border rounded-xl px-3 py-2 text-xs" />
+          <input id="cf-day" type="text" placeholder="DIA (SEG)" maxlength="4" class="bg-jw-bg border border-jw-border rounded-xl px-3 py-2 text-xs font-bold uppercase text-white" />
+          <input id="cf-time" type="text" placeholder="Tempo (~55 min)" class="bg-jw-bg border border-jw-border rounded-xl px-3 py-2 text-xs text-white" />
+          <input id="cf-dist" type="text" placeholder="Dist (7.5 km)" class="bg-jw-bg border border-jw-border rounded-xl px-3 py-2 text-xs text-white" />
         </div>
-        <input id="cf-title" type="text" placeholder="Título do treino" class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2 text-xs font-bold" />
-        <input id="cf-subtitle" type="text" placeholder="Foco (Ex: Intervalado de Velocidade)" class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2 text-xs" />
+        <input id="cf-title" type="text" placeholder="Título do treino" class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2 text-xs font-bold text-white" />
+        <input id="cf-subtitle" type="text" placeholder="Foco (Ex: Intervalado de Velocidade)" class="w-full bg-jw-bg border border-jw-border rounded-xl px-3 py-2 text-xs text-white" />
 
         <div id="coach-blocks-editor" class="space-y-2"></div>
 
         <div class="flex gap-2">
-          <button onclick="addCoachBlock()" class="flex-1 bg-jw-bg border border-jw-border text-white font-bold uppercase text-[11px] py-2.5 rounded-xl">+ Bloco</button>
-          <button onclick="removeCoachDay()" class="px-3 bg-jw-bg border border-jw-border text-red-400 font-bold uppercase text-[11px] py-2.5 rounded-xl">Remover Dia</button>
+          <button type="button" onclick="addCoachBlock()" class="flex-1 bg-jw-bg border border-jw-border text-white font-bold uppercase text-[11px] py-2.5 rounded-xl">+ Bloco</button>
+          <button type="button" onclick="removeCoachDay()" class="px-3 bg-jw-bg border border-jw-border text-red-400 font-bold uppercase text-[11px] py-2.5 rounded-xl">Remover Dia</button>
         </div>
 
-        <button onclick="saveCoachWorkout()" class="w-full bg-jw-neon text-black font-black uppercase text-xs py-3 rounded-xl">Salvar Dia no Firestore do Atleta</button>
+        <button type="button" onclick="saveCoachWorkout()" class="w-full bg-jw-neon text-black font-black uppercase text-xs py-3 rounded-xl">Salvar Dia no Firestore do Atleta</button>
       </div>
 
-      <!-- ENVIO EM LOTE PARA VÁRIOS ATLETAS -->
       <div class="bg-jw-card border border-jw-border rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between">
           <h3 class="text-xs font-black uppercase tracking-wider text-white">Enviar Dia Atual para Vários Atletas</h3>
-          <button onclick="toggleBulkAll(true)" class="text-[11px] font-bold text-jw-neon">Marcar todos</button>
+          <button type="button" onclick="toggleBulkAll(true)" class="text-[11px] font-bold text-jw-neon">Marcar todos</button>
         </div>
         <div id="coach-bulk-list" class="space-y-1.5 max-h-40 overflow-y-auto"></div>
-        <button onclick="sendWorkoutToSelectedAthletes()" class="w-full bg-white text-black font-black uppercase text-xs py-3 rounded-xl">Aplicar Treino aos Selecionados</button>
+        <button type="button" onclick="sendWorkoutToSelectedAthletes()" class="w-full bg-white text-black font-black uppercase text-xs py-3 rounded-xl">Aplicar Treino aos Selecionados</button>
       </div>
 
-      <!-- FEEDBACKS DO ATLETA -->
       <div id="coach-feedback-list" class="space-y-2"></div>
     </section>
   </main>
 
   <nav class="fixed bottom-0 left-0 right-0 z-40 bg-jw-bg/95 backdrop-blur-lg border-t border-jw-border">
     <div class="max-w-lg mx-auto px-1 py-2 grid grid-cols-5 gap-0.5">
-      <button onclick="switchTab('treinos')" data-tab="treinos" class="nav-btn flex flex-col items-center py-1.5 text-jw-neon"><i data-lucide="flame" class="w-5 h-5"></i><span class="text-[9px] font-bold mt-1">Treinos</span></button>
-      <button onclick="switchTab('calculadora')" data-tab="calculadora" class="nav-btn flex flex-col items-center py-1.5 text-jw-muted"><i data-lucide="calculator" class="w-5 h-5"></i><span class="text-[9px] font-bold mt-1">Calc</span></button>
-      <button onclick="switchTab('cronometro')" data-tab="cronometro" class="nav-btn flex flex-col items-center py-1.5 text-jw-muted"><i data-lucide="timer" class="w-5 h-5"></i><span class="text-[9px] font-bold mt-1">Timer</span></button>
-      <button onclick="switchTab('historico')" data-tab="historico" class="nav-btn flex flex-col items-center py-1.5 text-jw-muted"><i data-lucide="history" class="w-5 h-5"></i><span class="text-[9px] font-bold mt-1">Histórico</span></button>
-      <button onclick="switchTab('treinador')" data-tab="treinador" class="nav-btn flex flex-col items-center py-1.5 text-jw-muted"><i data-lucide="clipboard-edit" class="w-5 h-5"></i><span class="text-[9px] font-bold mt-1">Treinador</span></button>
+      <button type="button" onclick="switchTab('treinos')" data-tab="treinos" class="nav-btn flex flex-col items-center py-1.5 text-jw-neon"><i data-lucide="flame" class="w-5 h-5"></i><span class="text-[9px] font-bold mt-1">Treinos</span></button>
+      <button type="button" onclick="switchTab('calculadora')" data-tab="calculadora" class="nav-btn flex flex-col items-center py-1.5 text-jw-muted"><i data-lucide="calculator" class="w-5 h-5"></i><span class="text-[9px] font-bold mt-1">Calc</span></button>
+      <button type="button" onclick="switchTab('cronometro')" data-tab="cronometro" class="nav-btn flex flex-col items-center py-1.5 text-jw-muted"><i data-lucide="timer" class="w-5 h-5"></i><span class="text-[9px] font-bold mt-1">Timer</span></button>
+      <button type="button" onclick="switchTab('historico')" data-tab="historico" class="nav-btn flex flex-col items-center py-1.5 text-jw-muted"><i data-lucide="history" class="w-5 h-5"></i><span class="text-[9px] font-bold mt-1">Histórico</span></button>
+      <button type="button" onclick="switchTab('treinador')" data-tab="treinador" class="nav-btn flex flex-col items-center py-1.5 text-jw-muted"><i data-lucide="clipboard-edit" class="w-5 h-5"></i><span class="text-[9px] font-bold mt-1">Treinador</span></button>
     </div>
   </nav>
 
@@ -281,6 +291,14 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
+    const cloneData = (obj) => {
+      try {
+        return JSON.parse(JSON.stringify(obj));
+      } catch (_) {
+        return obj;
+      }
+    };
+
     const DEFAULT_WORKOUTS = [
       {
         id: 'quarta', dayShort: 'QUA', title: 'Treino Quarta-feira!', subtitle: 'Intervalado de Velocidade',
@@ -293,14 +311,15 @@
       }
     ];
 
+    const DAY_CYCLE = ['SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SÁB', 'DOM'];
     const SESSION_KEY = 'jw_athlete_session_v1';
     let currentAthleteId = null;
     let coachTargetId = null;
     let coachRoster = [];
-    let coachWorkouts = structuredClone(DEFAULT_WORKOUTS);
+    let coachWorkouts = cloneData(DEFAULT_WORKOUTS);
     let coachDayIndex = 0;
 
-    let athleteData = { name: '', dob: '', workouts: structuredClone(DEFAULT_WORKOUTS), progress: {}, history: [] };
+    let athleteData = { name: '', dob: '', workouts: cloneData(DEFAULT_WORKOUTS), progress: {}, history: [] };
     let currentWorkoutId = 'quarta';
     let selectedPSE = null;
     let coachUnlocked = false;
@@ -311,10 +330,12 @@
     };
 
     const showToast = (msg, type = 'success') => {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
       const el = document.createElement('div');
       el.className = `px-4 py-3 rounded-xl text-xs font-bold shadow-xl ${type === 'error' ? 'bg-red-500 text-white' : 'bg-jw-neon text-black'}`;
       el.textContent = msg;
-      document.getElementById('toast-container').appendChild(el);
+      container.appendChild(el);
       setTimeout(() => el.remove(), 2500);
     };
 
@@ -337,9 +358,9 @@
       const ref = doc(db, 'athletes', id);
       const snap = await getDoc(ref);
       if (snap.exists()) {
-        athleteData = { workouts: structuredClone(DEFAULT_WORKOUTS), progress: {}, history: [], ...snap.data() };
+        athleteData = { workouts: cloneData(DEFAULT_WORKOUTS), progress: {}, history: [], ...snap.data() };
       } else {
-        athleteData = { name, dob, workouts: structuredClone(DEFAULT_WORKOUTS), progress: {}, history: [], updatedAt: serverTimestamp() };
+        athleteData = { name, dob, workouts: cloneData(DEFAULT_WORKOUTS), progress: {}, history: [], updatedAt: serverTimestamp() };
         await setDoc(ref, athleteData);
       }
       currentWorkoutId = athleteData.workouts[0]?.id || 'quarta';
@@ -366,6 +387,10 @@
         b.classList.toggle('text-jw-neon', active);
         b.classList.toggle('text-jw-muted', !active);
       });
+      if (tabId === 'treinador' && coachUnlocked) {
+        if (!Array.isArray(coachWorkouts) || !coachWorkouts.length) coachWorkouts = cloneData(DEFAULT_WORKOUTS);
+        renderCoachDayEditor();
+      }
       refreshIcons();
     };
 
@@ -377,25 +402,78 @@
       snap.forEach(d => coachRoster.push({ id: d.id, ...d.data() }));
 
       const select = document.getElementById('coach-athlete-select');
+      const cloneSelect = document.getElementById('coach-clone-source');
       coachTargetId = coachTargetId || currentAthleteId || coachRoster[0]?.id;
-      select.innerHTML = coachRoster.map(a => `<option value="${a.id}" ${a.id === coachTargetId ? 'selected' : ''}>${a.name || a.id} (${a.dob || ''})</option>`).join('');
+
+      const optionsHtml = coachRoster.map(a => `<option value="${a.id}" ${a.id === coachTargetId ? 'selected' : ''}>${a.name || a.id} (${a.dob || ''})</option>`).join('');
+      select.innerHTML = optionsHtml;
+
+      if (cloneSelect) {
+        cloneSelect.innerHTML = coachRoster.map(a => `<option value="${a.id}">${a.name || a.id} (${(a.workouts || []).length} dias)</option>`).join('');
+      }
 
       document.getElementById('coach-bulk-list').innerHTML = coachRoster.map(a => `
         <label class="flex items-center gap-2 text-xs bg-jw-bg border border-jw-border rounded-lg px-2.5 py-2 cursor-pointer">
           <input type="checkbox" class="bulk-athlete-chk accent-cyan-400" value="${a.id}" />
           <span class="truncate">${a.name || a.id}</span>
         </label>
-      `).join('') || '<p class="text-xs text-jw-muted">Sem atletas registados.</p>';
+      `).join('') || '<p class="text-xs text-jw-muted">Sem atletas registrados.</p>';
 
-      if (coachTargetId) await window.coachSelectAthlete(coachTargetId);
+      if (coachTargetId) {
+        await window.coachSelectAthlete(coachTargetId);
+      } else {
+        coachWorkouts = cloneData(DEFAULT_WORKOUTS);
+        coachDayIndex = 0;
+        renderCoachDayEditor();
+      }
     }
+
+    window.cloneWeekFromAthlete = async () => {
+      const sourceSelect = document.getElementById('coach-clone-source');
+      const sourceId = sourceSelect?.value;
+      if (!coachTargetId) { showToast('Selecione o atleta de destino.', 'error'); return; }
+      if (!sourceId) { showToast('Selecione o atleta de origem.', 'error'); return; }
+      if (sourceId === coachTargetId) { showToast('Escolha um atleta diferente para copiar.', 'error'); return; }
+
+      const sourceSnap = await getDoc(doc(db, 'athletes', sourceId));
+      if (!sourceSnap.exists()) { showToast('Atleta de origem não encontrado.', 'error'); return; }
+
+      const sourceWorkouts = sourceSnap.data().workouts;
+      if (!Array.isArray(sourceWorkouts) || !sourceWorkouts.length) {
+        showToast('O atleta de origem não tem treinos cadastrados.', 'error');
+        return;
+      }
+
+      const stamp = Date.now();
+      const clonedWorkouts = sourceWorkouts.map((w, wi) => ({
+        ...cloneData(w),
+        id: `${(w.dayShort || 'dia').toLowerCase().replace(/[^a-z0-9]/g, '')}_${stamp}_${wi}`,
+        blocks: (w.blocks || []).map((b, bi) => ({
+          ...cloneData(b),
+          id: `b_${stamp}_${wi}_${bi}`
+        }))
+      }));
+
+      coachWorkouts = clonedWorkouts;
+      coachDayIndex = 0;
+      await persistAthlete(coachTargetId, { workouts: cloneData(clonedWorkouts) });
+
+      if (coachTargetId === currentAthleteId) {
+        athleteData.workouts = cloneData(clonedWorkouts);
+        currentWorkoutId = athleteData.workouts[0]?.id || 'quarta';
+        renderAll();
+      }
+
+      renderCoachDayEditor();
+      showToast(`Semana clonada (${clonedWorkouts.length} dia(s))!`);
+    };
 
     window.createCoachAthlete = async () => {
       const name = document.getElementById('new-ath-name').value.trim();
       const dob = document.getElementById('new-ath-dob').value.trim();
       if (!name || !dob) { showToast('Informe nome e data de nascimento.', 'error'); return; }
       const id = normalizeKey(name, dob);
-      const payload = { name, dob, workouts: structuredClone(DEFAULT_WORKOUTS), progress: {}, history: [], updatedAt: serverTimestamp() };
+      const payload = { name, dob, workouts: cloneData(DEFAULT_WORKOUTS), progress: {}, history: [], updatedAt: serverTimestamp() };
       await setDoc(doc(db, 'athletes', id), payload, { merge: true });
       document.getElementById('new-ath-name').value = '';
       document.getElementById('new-ath-dob').value = '';
@@ -409,7 +487,7 @@
       const snap = await getDoc(doc(db, 'athletes', id));
       if (!snap.exists()) return;
       const d = snap.data();
-      coachWorkouts = structuredClone(d.workouts?.length ? d.workouts : DEFAULT_WORKOUTS);
+      coachWorkouts = cloneData(Array.isArray(d.workouts) && d.workouts.length ? d.workouts : DEFAULT_WORKOUTS);
       coachDayIndex = 0;
       renderCoachDayEditor();
 
@@ -424,110 +502,151 @@
     };
 
     function syncFormToCoachWorkouts() {
+      if (!Array.isArray(coachWorkouts) || !coachWorkouts.length) coachWorkouts = cloneData(DEFAULT_WORKOUTS);
       const w = coachWorkouts[coachDayIndex];
       if (!w) return;
-      w.dayShort = (document.getElementById('cf-day').value || 'TRE').toUpperCase().trim();
-      w.id = `${w.dayShort.toLowerCase()}_${coachDayIndex}`;
-      w.estimatedTime = document.getElementById('cf-time').value.trim() || '~50 min';
-      w.estimatedDist = document.getElementById('cf-dist').value.trim() || '6.0 km';
-      w.title = document.getElementById('cf-title').value.trim() || 'Treino do Dia';
-      w.subtitle = document.getElementById('cf-subtitle').value.trim() || 'Sessão Individual';
+
+      const dayEl = document.getElementById('cf-day');
+      const timeEl = document.getElementById('cf-time');
+      const distEl = document.getElementById('cf-dist');
+      const titleEl = document.getElementById('cf-title');
+      const subEl = document.getElementById('cf-subtitle');
+
+      if (dayEl) w.dayShort = (dayEl.value || w.dayShort || 'TRE').toUpperCase().trim();
+      if (!w.id) w.id = `${(w.dayShort || 'dia').toLowerCase().replace(/[^a-z0-9]/g, '')}_${coachDayIndex}`;
+      if (timeEl) w.estimatedTime = timeEl.value.trim() || '~50 min';
+      if (distEl) w.estimatedDist = distEl.value.trim() || '6.0 km';
+      if (titleEl) w.title = titleEl.value.trim() || 'Treino do Dia';
+      if (subEl) w.subtitle = subEl.value.trim() || 'Sessão Individual';
 
       const cards = [...document.querySelectorAll('.coach-block-card')];
-      w.blocks = cards.map((card, i) => ({
-        id: w.blocks?.[i]?.id || `${w.id}-b${i + 1}`,
-        phase: card.querySelector('.cb-phase').value.trim() || 'Bloco',
-        title: card.querySelector('.cb-title').value.trim() || 'Atividade',
-        pace: card.querySelector('.cb-pace').value.trim() || '',
-        zone: card.querySelector('.cb-zone').value.trim() || '',
-        rest: card.querySelector('.cb-rest').value.trim() || '',
-        reps: parseInt(card.querySelector('.cb-reps').value, 10) || 1
-      }));
+      if (cards.length) {
+        w.blocks = cards.map((card, i) => ({
+          id: w.blocks?.[i]?.id || `${w.id}-b${i + 1}`,
+          phase: card.querySelector('.cb-phase')?.value.trim() || 'Bloco',
+          title: card.querySelector('.cb-title')?.value.trim() || 'Atividade',
+          pace: card.querySelector('.cb-pace')?.value.trim() || '',
+          zone: card.querySelector('.cb-zone')?.value.trim() || '',
+          rest: card.querySelector('.cb-rest')?.value.trim() || '',
+          reps: parseInt(card.querySelector('.cb-reps')?.value, 10) || 1
+        }));
+      }
     }
 
     function renderCoachDayEditor() {
+      if (!Array.isArray(coachWorkouts) || !coachWorkouts.length) coachWorkouts = cloneData(DEFAULT_WORKOUTS);
+      if (coachDayIndex < 0 || coachDayIndex >= coachWorkouts.length) coachDayIndex = 0;
+
       const pills = document.getElementById('coach-day-pills');
-      pills.innerHTML = coachWorkouts.map((w, idx) => `
-        <button type="button" onclick="window.switchCoachDay(${idx})"
-          class="shrink-0 px-3 py-1.5 rounded-xl border text-xs font-bold ${idx === coachDayIndex ? 'border-jw-neon bg-jw-bg text-jw-neon' : 'border-jw-border bg-jw-bg/50 text-jw-muted'}">
-          ${w.dayShort || `DIA ${idx + 1}`}
-        </button>
-      `).join('');
+      if (pills) {
+        pills.innerHTML = coachWorkouts.map((w, idx) => `
+          <button type="button" onclick="window.switchCoachDay(${idx})"
+            class="shrink-0 px-3 py-1.5 rounded-xl border text-xs font-bold ${idx === coachDayIndex ? 'border-jw-neon bg-jw-bg text-jw-neon' : 'border-jw-border bg-jw-bg/50 text-jw-muted'}">
+            ${w.dayShort || `DIA ${idx + 1}`}
+          </button>
+        `).join('');
+      }
 
       const w = coachWorkouts[coachDayIndex] || DEFAULT_WORKOUTS[0];
-      document.getElementById('cf-day').value = w.dayShort || '';
-      document.getElementById('cf-time').value = w.estimatedTime || '';
-      document.getElementById('cf-dist').value = w.estimatedDist || '';
-      document.getElementById('cf-title').value = w.title || '';
-      document.getElementById('cf-subtitle').value = w.subtitle || '';
+      const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+      setVal('cf-day', w.dayShort);
+      setVal('cf-time', w.estimatedTime);
+      setVal('cf-dist', w.estimatedDist);
+      setVal('cf-title', w.title);
+      setVal('cf-subtitle', w.subtitle);
 
-      document.getElementById('coach-blocks-editor').innerHTML = (w.blocks || []).map((b, i) => `
-        <div class="coach-block-card bg-jw-bg border border-jw-border rounded-xl p-3 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] font-bold text-jw-muted uppercase">Bloco ${i + 1}</span>
-            <button type="button" onclick="window.removeCoachBlock(${i})" class="text-[10px] text-red-400 font-bold">Remover</button>
+      const blocksEditor = document.getElementById('coach-blocks-editor');
+      if (blocksEditor) {
+        blocksEditor.innerHTML = (w.blocks || []).map((b, i) => `
+          <div class="coach-block-card bg-jw-bg border border-jw-border rounded-xl p-3 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-bold text-jw-muted uppercase">Bloco ${i + 1}</span>
+              <button type="button" onclick="window.removeCoachBlock(${i})" class="text-[10px] text-red-400 font-bold">Remover</button>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <input class="cb-phase bg-jw-card border border-jw-border rounded-lg px-2.5 py-1.5 text-xs text-white" placeholder="Fase (Aquecimento)" value="${(b.phase || '').replace(/"/g, '&quot;')}" />
+              <input class="cb-title bg-jw-card border border-jw-border rounded-lg px-2.5 py-1.5 text-xs text-white" placeholder="Descrição" value="${(b.title || '').replace(/"/g, '&quot;')}" />
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <input class="cb-pace bg-jw-card border border-jw-border rounded-lg px-2.5 py-1.5 text-xs text-white" placeholder="Ritmo" value="${(b.pace || '').replace(/"/g, '&quot;')}" />
+              <input class="cb-zone bg-jw-card border border-jw-border rounded-lg px-2.5 py-1.5 text-xs text-white" placeholder="Zona" value="${(b.zone || '').replace(/"/g, '&quot;')}" />
+              <input class="cb-reps bg-jw-card border border-jw-border rounded-lg px-2.5 py-1.5 text-xs text-white" type="number" min="1" placeholder="Séries" value="${b.reps || 1}" />
+            </div>
+            <input class="cb-rest w-full bg-jw-card border border-jw-border rounded-lg px-2.5 py-1.5 text-xs text-white" placeholder="Pausa (Ex: 1:30 parado)" value="${(b.rest || '').replace(/"/g, '&quot;')}" />
           </div>
-          <div class="grid grid-cols-2 gap-2">
-            <input class="cb-phase bg-jw-card border border-jw-border rounded-lg px-2.5 py-1.5 text-xs" placeholder="Fase (Aquecimento)" value="${b.phase || ''}" />
-            <input class="cb-title bg-jw-card border border-jw-border rounded-lg px-2.5 py-1.5 text-xs" placeholder="Descrição" value="${b.title || ''}" />
-          </div>
-          <div class="grid grid-cols-3 gap-2">
-            <input class="cb-pace bg-jw-card border border-jw-border rounded-lg px-2.5 py-1.5 text-xs" placeholder="Ritmo" value="${b.pace || ''}" />
-            <input class="cb-zone bg-jw-card border border-jw-border rounded-lg px-2.5 py-1.5 text-xs" placeholder="Zona" value="${b.zone || ''}" />
-            <input class="cb-reps bg-jw-card border border-jw-border rounded-lg px-2.5 py-1.5 text-xs" type="number" min="1" placeholder="Séries" value="${b.reps || 1}" />
-          </div>
-          <input class="cb-rest w-full bg-jw-card border border-jw-border rounded-lg px-2.5 py-1.5 text-xs" placeholder="Pausa (Ex: 1:30 parado)" value="${b.rest || ''}" />
-        </div>
-      `).join('');
+        `).join('');
+      }
     }
 
     window.switchCoachDay = (idx) => {
-      syncFormToCoachWorkouts();
+      try { syncFormToCoachWorkouts(); } catch (_) {}
       coachDayIndex = idx;
       renderCoachDayEditor();
     };
 
     window.addCoachDay = () => {
-      syncFormToCoachWorkouts();
+      try { syncFormToCoachWorkouts(); } catch (_) {}
+      if (!Array.isArray(coachWorkouts)) coachWorkouts = cloneData(DEFAULT_WORKOUTS);
+
+      const usedDays = new Set(coachWorkouts.map(w => (w.dayShort || '').toUpperCase()));
+      const suggestedDay = DAY_CYCLE.find(d => !usedDays.has(d)) || `D${coachWorkouts.length + 1}`;
+      const stamp = Date.now();
+
       coachWorkouts.push({
-        id: `dia_${coachWorkouts.length + 1}`,
-        dayShort: 'SEX',
-        title: 'Novo Treino',
+        id: `dia_${stamp}`,
+        dayShort: suggestedDay,
+        title: `Treino ${suggestedDay}`,
         subtitle: 'Rodagem Contínua',
         estimatedTime: '~45 min',
         estimatedDist: '7.0 km',
-        blocks: [{ id: `b_${Date.now()}`, phase: 'Principal', title: '45 min Corrida Leve', pace: '05:30 /km', zone: 'Z2', rest: '', reps: 1 }]
+        blocks: [
+          { id: `b_${stamp}_1`, phase: 'Principal', title: '45 min Corrida Leve', pace: '05:30 /km', zone: 'Z2', rest: '', reps: 1 }
+        ]
       });
+
       coachDayIndex = coachWorkouts.length - 1;
       renderCoachDayEditor();
+      showToast(`Dia ${suggestedDay} adicionado. Edite e salve no Firestore.`);
     };
 
     window.removeCoachDay = () => {
-      if (coachWorkouts.length <= 1) { showToast('Mantenha ao menos 1 dia.', 'error'); return; }
+      if (!Array.isArray(coachWorkouts) || coachWorkouts.length <= 1) {
+        showToast('Mantenha ao menos 1 dia.', 'error');
+        return;
+      }
       coachWorkouts.splice(coachDayIndex, 1);
       coachDayIndex = Math.max(0, coachDayIndex - 1);
       renderCoachDayEditor();
     };
 
     window.addCoachBlock = () => {
-      syncFormToCoachWorkouts();
-      coachWorkouts[coachDayIndex].blocks.push({ id: `b_${Date.now()}`, phase: 'Extra', title: 'Educativos / Mobilidade', pace: '', zone: '', rest: '', reps: 1 });
+      try { syncFormToCoachWorkouts(); } catch (_) {}
+      const stamp = Date.now();
+      coachWorkouts[coachDayIndex].blocks.push({
+        id: `b_${stamp}`,
+        phase: 'Extra',
+        title: 'Educativos / Mobilidade',
+        pace: '',
+        zone: '',
+        rest: '',
+        reps: 1
+      });
       renderCoachDayEditor();
     };
 
     window.removeCoachBlock = (idx) => {
-      syncFormToCoachWorkouts();
+      try { syncFormToCoachWorkouts(); } catch (_) {}
       if (coachWorkouts[coachDayIndex].blocks.length <= 1) return;
       coachWorkouts[coachDayIndex].blocks.splice(idx, 1);
       renderCoachDayEditor();
     };
 
     window.saveCoachWorkout = async () => {
-      if (!coachTargetId) return;
-      syncFormToCoachWorkouts();
-      await persistAthlete(coachTargetId, { workouts: coachWorkouts });
+      if (!coachTargetId) { showToast('Selecione ou crie um atleta primeiro.', 'error'); return; }
+      try { syncFormToCoachWorkouts(); } catch (_) {}
+      await persistAthlete(coachTargetId, { workouts: cloneData(coachWorkouts) });
       if (coachTargetId === currentAthleteId) {
-        athleteData.workouts = structuredClone(coachWorkouts);
+        athleteData.workouts = cloneData(coachWorkouts);
         currentWorkoutId = athleteData.workouts[coachDayIndex]?.id || athleteData.workouts[0].id;
         renderAll();
       }
@@ -539,8 +658,8 @@
     };
 
     window.sendWorkoutToSelectedAthletes = async () => {
-      syncFormToCoachWorkouts();
-      const currentDayWorkout = structuredClone(coachWorkouts[coachDayIndex]);
+      try { syncFormToCoachWorkouts(); } catch (_) {}
+      const currentDayWorkout = cloneData(coachWorkouts[coachDayIndex]);
       const targets = [...document.querySelectorAll('.bulk-athlete-chk:checked')].map(c => c.value);
       if (!targets.length) { showToast('Selecione ao menos 1 atleta.', 'error'); return; }
 
@@ -548,7 +667,7 @@
         const snap = await getDoc(doc(db, 'athletes', targetId));
         const existing = snap.exists() ? (snap.data().workouts || []) : [];
         const idx = existing.findIndex(w => w.dayShort === currentDayWorkout.dayShort);
-        const nextWorkouts = existing.length ? [...existing] : structuredClone(DEFAULT_WORKOUTS);
+        const nextWorkouts = existing.length ? [...existing] : cloneData(DEFAULT_WORKOUTS);
         if (idx >= 0) nextWorkouts[idx] = currentDayWorkout;
         else nextWorkouts.push(currentDayWorkout);
         await persistAthlete(targetId, { workouts: nextWorkouts });
@@ -558,9 +677,9 @@
     };
 
     function renderAll() {
-      const w = athleteData.workouts.find(x => x.id === currentWorkoutId) || athleteData.workouts[0];
+      const w = athleteData.workouts.find(x => x.id === currentWorkoutId) || athleteData.workouts[0] || DEFAULT_WORKOUTS[0];
       document.getElementById('workout-selector').innerHTML = athleteData.workouts.map(x => `
-        <button onclick="window.selectWorkout('${x.id}')" class="shrink-0 px-3 py-2 rounded-xl border text-xs font-bold ${x.id === w.id ? 'border-jw-neon bg-jw-card text-jw-neon' : 'border-jw-border bg-jw-card/60 text-jw-muted'}">${x.dayShort}</button>
+        <button type="button" onclick="window.selectWorkout('${x.id}')" class="shrink-0 px-3 py-2 rounded-xl border text-xs font-bold ${x.id === w.id ? 'border-jw-neon bg-jw-card text-jw-neon' : 'border-jw-border bg-jw-card/60 text-jw-muted'}">${x.dayShort}</button>
       `).join('');
 
       document.getElementById('workout-header-card').innerHTML = `
@@ -581,7 +700,7 @@
               <h3 class="text-sm font-bold">${b.title}</h3>
               ${meta ? `<p class="text-[11px] text-jw-cyan mt-0.5">${meta}</p>` : ''}
             </div>
-            <button onclick="window.toggleBlock('${b.id}')" class="w-7 h-7 rounded-lg border font-black shrink-0 ${done ? 'bg-jw-neon text-black border-jw-neon' : 'border-jw-border'}">✓</button>
+            <button type="button" onclick="window.toggleBlock('${b.id}')" class="w-7 h-7 rounded-lg border font-black shrink-0 ${done ? 'bg-jw-neon text-black border-jw-neon' : 'border-jw-border'}">✓</button>
           </div>
         `;
       }).join('');
@@ -611,10 +730,10 @@
 
     document.getElementById('btn-finish-workout').addEventListener('click', async () => {
       if (!selectedPSE) { showToast('Escolha a PSE (1 a 10).', 'error'); return; }
-      const w = athleteData.workouts.find(x => x.id === currentWorkoutId) || athleteData.workouts[0];
+      const w = athleteData.workouts.find(x => x.id === currentWorkoutId) || athleteData.workouts[0] || DEFAULT_WORKOUTS[0];
       const entry = {
         workoutTitle: w.title,
-        date: new Date().toLocaleDateString('pt-PT'),
+        date: new Date().toLocaleDateString('pt-BR'),
         pse: selectedPSE,
         distance: document.getElementById('fb-distance').value.trim() ? `${document.getElementById('fb-distance').value.trim()} km` : '—',
         duration: document.getElementById('fb-duration').value.trim() || '—',
